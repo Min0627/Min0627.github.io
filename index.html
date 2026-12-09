@@ -1339,6 +1339,138 @@ dialog::backdrop {
     transform: none;
   }
 }
+
+
+/* =====================================
+   VOLUNTEER EXPERIENCE
+===================================== */
+
+.volunteer-section {
+  padding-top: 105px;
+}
+
+.volunteer-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.volunteer-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 27px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.volunteer-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-2);
+  box-shadow: var(--shadow-md);
+}
+
+.volunteer-icon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--soft-accent);
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.volunteer-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.volunteer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+}
+
+.volunteer-header h3 {
+  font-family: var(--heading);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.volunteer-header h4 {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.volunteer-date {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.volunteer-description {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.volunteer-card ul {
+  margin: 0 0 17px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.volunteer-card li + li {
+  margin-top: 7px;
+}
+
+.volunteer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.volunteer-tags span {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--soft-accent);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .volunteer-section {
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .volunteer-card {
+    flex-direction: column;
+    padding: 21px;
+  }
+
+  .volunteer-date {
+    white-space: normal;
+  }
+}
+
 </style>
 </head>
 
@@ -1370,6 +1502,7 @@ dialog::backdrop {
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
+      <a href="#volunteer">Volunteer</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -1403,7 +1536,7 @@ dialog::backdrop {
 
     <div class="availability">
       <span class="status-dot"></span>
-      Open to Data, Analytics & Technology Opportunities
+      Exploring Data, Analytics & Technology Opportunities
     </div>
 
     <h1>
@@ -1413,11 +1546,11 @@ dialog::backdrop {
     </h1>
 
     <p class="hero-description">
-      An early-career data analyst with hands-on experience
-      in Power BI, Excel and data validation. I enjoy
-      transforming complex information into meaningful
-      insights and building practical technology projects
-      that solve real-world problems.
+      An early-career analyst with experience supporting data
+      cleaning, validation and Power BI reporting. I enjoy
+      turning information into clear, useful insights and
+      building practical projects to strengthen my skills
+      in analytics and technology.
     </p>
 
     <div class="hero-buttons">
@@ -1531,8 +1664,8 @@ dialog::backdrop {
       <p>
         Transforming raw information into structured reports,
         interactive dashboards and meaningful KPI insights.
-        My employment experience includes Power BI, Excel,
-        data cleaning and validation.
+        My work experience includes Power BI, Excel, data
+        cleaning and validation.
       </p>
       <div class="chips">
         <span class="chip">Power BI</span>
@@ -1618,11 +1751,11 @@ dialog::backdrop {
       <h3>Financial Fraud Monitoring Dashboard</h3>
 
       <p class="project-description">
-        Transaction monitoring and fraud pattern analysis.
+        Portfolio simulation using synthetic transaction data to explore fraud patterns.
       </p>
 
       <ul class="project-points">
-        <li>Analysed more than 6 million transactions.</li>
+        <li>Analysed more than 6 million synthetic transactions.</li>
         <li>Estimated fraud rate of approximately 0.13%.</li>
         <li>Created interactive KPI and risk segmentation dashboards.</li>
       </ul>
@@ -1749,7 +1882,7 @@ dialog::backdrop {
       <a class="btn btn-primary"
          href="https://github.com/Min0627"
          target="_blank" rel="noopener noreferrer">
-        Visit GitHub <span class="btn-arrow">↗</span>
+        View GitHub Profile <span class="btn-arrow">↗</span>
       </a>
     </div>
 
@@ -1780,17 +1913,18 @@ dialog::backdrop {
       <h3>Data Associate (Contract)</h3>
 
       <p class="timeline-company">
-        RetailAIM Malaysia Sdn. Bhd. · Bangsar South
+        RetailAIM Malaysia Sdn. Bhd. · Bangsar, Kuala Lumpur
       </p>
 
       <ul>
         <li>
-          Annotate and label FMCG retail product images for AI
-          and computer vision datasets, following defined guidelines.
+          Annotate and label FMCG retail shelf images for AI and computer vision datasets using 
+          bounding box (LabelImg) and polygon annotation, keeping labels accurate and consistent.
+
         </li>
         <li>
-          Manage assigned datasets systematically to maintain
-          consistency and meet completion deadlines.
+          Audit AI image recognition results by marking campaign products as present or not present, 
+          and review store appeals by comparing detected and claimed products in shelf photos.
         </li>
       </ul>
 
@@ -1803,13 +1937,13 @@ dialog::backdrop {
       <h3>Junior Data Analyst (Contract)</h3>
 
       <p class="timeline-company">
-        H2O DataTech Sdn. Bhd. · Bangsar
+        H2O DataTech Sdn. Bhd. · Bangsar, Kuala Lumpur
       </p>
 
       <ul>
         <li>
-          Cleaned, transformed and validated data using Excel
-          and Power BI to improve data quality and reporting accuracy.
+          Cleaned and validated data using Excel and Power BI
+          to support data quality and reporting accuracy.
         </li>
         <li>
           Designed and maintained interactive Power BI dashboards
@@ -1827,7 +1961,7 @@ dialog::backdrop {
       <h3>Internship Trainee</h3>
 
       <p class="timeline-company">
-        United Straits M&E Sdn. Bhd. · Petaling Jaya
+        United Straits M&E Sdn. Bhd. · Petaling Jaya, Selangor
       </p>
 
       <ul>
@@ -1852,7 +1986,7 @@ dialog::backdrop {
       <h3>Event Supervisor (Part-Time)</h3>
 
       <p class="timeline-company">
-        S P Setia · Setia Ecowalk, Semenyih
+        S P Setia, Semenyih, Selangor
       </p>
 
       <ul>
@@ -1875,7 +2009,7 @@ dialog::backdrop {
       <h3>Pastry Chef Assistant (Part-Time)</h3>
 
       <p class="timeline-company">
-        Pulse Grande Hotel · Putrajaya
+        Pulse Grande Hotel, Putrajaya
       </p>
 
       <ul>
@@ -1903,7 +2037,7 @@ dialog::backdrop {
 
   <div class="section-heading reveal">
     <span class="eyebrow">Academic Background</span>
-    <h2>Education & <span class="gradient-text">Training</span></h2>
+    <h2><span class="gradient-text">Education</span></h2>
     <p>
       My academic foundation in engineering, mathematics,
       programming and technology.
@@ -1963,6 +2097,10 @@ dialog::backdrop {
         <li>
           Served as a PAL Leader for Physics,
           coordinating peer learning sessions.
+        </li>
+        <li>
+          Choreographed, led, and performed a wide range of dance routines for college events, 
+          culminating in a spotlight performance.
         </li>
       </ul>
 
@@ -2114,6 +2252,52 @@ dialog::backdrop {
   </div>
 
 </section>
+
+
+<!-- =================================
+     VOLUNTEER EXPERIENCE
+================================= -->
+
+<section class="section volunteer-section" id="volunteer">
+  <div class="section-heading reveal">
+    <span class="eyebrow">Community & Leadership</span>
+    <h2>Volunteer <span class="gradient-text">Experience</span></h2>
+    <p>Community involvement and event-support experience beyond my academic and professional work.</p>
+  </div>
+
+  <div class="volunteer-list">
+    <article class="card volunteer-card reveal">
+      <div class="volunteer-icon" aria-hidden="true">🤝</div>
+
+      <div class="volunteer-content">
+        <div class="volunteer-header">
+          <div>
+            <h3>Volunteer / Committee Member</h3>
+            <h4>20th SUKMA Games — National Sports Council of Malaysia (MSN)</h4>
+          </div>
+          <span class="volunteer-date">16–24 September 2022</span>
+        </div>
+
+        <p class="volunteer-description">
+          Supported food-service operations during the 20th SUKMA Games, helping coordinate stock replenishment and meal-service activities for athletes and event officials.
+        </p>
+
+        <ul>
+          <li>Monitored food stock levels and coordinated timely replenishment to help maintain food availability for more than 200 athletes and officials daily.</li>
+          <li>Coordinated kitchen schedules to support smoother meal preparation and delivery during busy event periods.</li>
+        </ul>
+
+        <div class="volunteer-tags">
+          <span>Teamwork</span>
+          <span>Communication</span>
+          <span>Coordination</span>
+          <span>Stock Monitoring</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 
 <!-- =================================
      CONTACT
@@ -2488,17 +2672,17 @@ dialog::backdrop {
       title: "Financial Fraud Monitoring Dashboard",
 
       description:
-        "A financial analytics project focused on identifying transaction patterns, monitoring potential fraud and communicating findings through an interactive Power BI dashboard.",
+        "A portfolio project using synthetic financial transaction data to explore transaction patterns, flag potential fraud indicators and communicate findings through an interactive Power BI dashboard.",
 
       objectives: [
-        "Explore more than 6 million financial transactions.",
+        "Explore more than 6 million synthetic financial transactions.",
         "Identify transaction patterns and potential fraud indicators.",
         "Estimate the fraud rate at approximately 0.13%.",
         "Present key indicators and risk segments through visual analytics."
       ],
 
       approach:
-        "Used Python for data processing and PostgreSQL for structured data storage and querying. Developed Power BI visualisations for KPI monitoring, risk segmentation and transaction-level analysis.",
+        "Used Python for data processing and PostgreSQL for structured data storage and querying. Developed Power BI visualisations for KPI monitoring, risk segmentation and transaction-level analysis. The dataset is synthetic and is used for portfolio demonstration only.",
 
       technologies: [
         "Python",
@@ -2670,3 +2854,5 @@ dialog::backdrop {
 
 </body>
 </html>
+
+
