@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Amin Khalili | Data Analyst Portfolio</title>
+<!-- FONT: to change the font, pick one at fonts.google.com, replace the link below, then replace "Plus Jakarta Sans" in the CSS (search for it, it appears 2 times). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap">
+<style>
+/* COLOURS: change the hex codes (like #8EC5FF) below to change the whole page colour. --accent = buttons and highlights, --accent-d = links and dark blue, --bg = page background, --ink = main text. */
+:root{--bg:#F6FAFF;--surface:#FFFFFF;--ink:#1F2D4A;--muted:#5B6B8A;--line:#E0E9F7;--accent:#8EC5FF;--accent-d:#1F5FBF;--on-accent:#0F2547;--soft:#E8F2FF;--shadow:0 6px 24px rgba(31,45,74,.08);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 "Plus Jakarta Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{margin:0;line-height:1.2}
+a{color:var(--accent-d)}
+:focus-visible{outline:3px solid var(--accent-d);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.25rem}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.logo{font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:.45rem .8rem;border-radius:999px;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a.on{background:var(--soft);color:var(--accent-d)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;padding:3.5rem 0 1rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--soft);color:var(--accent-d);font-weight:600;font-size:.9rem;padding:.4rem .9rem;border-radius:999px;margin-bottom:1.25rem}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--accent-d);display:block}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:800;letter-spacing:-.025em}
+.hero p{color:var(--muted);margin:1.1rem 0 1.75rem;max-width:52ch}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;border-radius:12px;font:600 1rem "Plus Jakarta Sans",sans-serif;text-decoration:none;border:2px solid var(--accent);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--accent);color:var(--on-accent)}
+.btn.s{background:transparent;color:var(--accent-d);border-color:var(--accent-d)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.me{padding:1.75rem;text-align:center}
+.av{width:96px;height:96px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:800;font-size:2rem;margin:0 auto 1rem;box-shadow:0 0 0 6px var(--soft)}
+.me h2{font-size:1.2rem}
+.me p{margin:.25rem 0 1rem;color:var(--muted);font-size:.95rem}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.me .chips{justify-content:center}
+.chip{background:var(--soft);color:var(--ink);padding:.25rem .75rem;border-radius:999px;font-size:.86rem;font-weight:500}
+section{padding-top:4.5rem}
+.sh{margin-bottom:1.5rem}
+.sh h2{font-size:clamp(1.7rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+.sh p{margin:.35rem 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.25rem}
+.proj{padding:1.6rem;border-top:6px solid var(--accent);display:flex;flex-direction:column;gap:.9rem}
+.proj:nth-child(2){border-top-color:var(--accent-d)}
+.proj:nth-child(3){border-top-color:var(--ink)}
+.proj h3{font-size:1.3rem}
+.proj .sub{color:var(--muted);margin:0;font-size:.97rem}
+.proj ul{margin:0;padding-left:1.1rem;font-size:.97rem}
+.proj li{margin-bottom:.45rem}
+.proj .chips{margin-top:auto}
+.tl{position:relative;padding-left:1.75rem;border-left:3px solid var(--accent);display:grid;gap:1.25rem;margin-left:.4rem}
+.job{position:relative;padding:1.4rem 1.5rem}
+.job::before{content:"";position:absolute;left:calc(-1.75rem - 9px);top:1.7rem;width:15px;height:15px;border-radius:50%;background:var(--accent-d);box-shadow:0 0 0 4px var(--bg)}
+.job time{font-size:.88rem;font-weight:600;color:var(--accent-d)}
+.job h3{font-size:1.15rem;margin:.15rem 0}
+.job .co{color:var(--muted);margin:0 0 .6rem;font-size:.95rem}
+.job ul{margin:0;padding-left:1.1rem;font-size:.97rem}
+.job li{margin-bottom:.35rem}
+.sk{padding:1.4rem}
+.sk h3{font-size:1.05rem;margin-bottom:.8rem}
+.sk p{margin:0 0 .9rem;color:var(--muted);font-size:.95rem}
+.contact{margin-top:4.5rem;padding:2.5rem 1.75rem;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:24px}
+.contact h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800}
+.contact p{margin:.6rem auto 1.5rem;max-width:50ch;color:var(--muted)}
+.contact .btns{justify-content:center}
+#msg{display:block;min-height:1.5rem;margin-top:1rem;font-weight:600}
+footer{padding:2rem 0 2.5rem;text-align:center;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:2rem}.logo span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<!-- TOP MENU: each <a href="#..."> is one menu link. The text between > and </a> is the label. -->
+<header class="bar"><div class="wrap">
+<a class="logo" href="#top">Amin<span> Khalili</span></a>
+<nav aria-label="Main"><a href="#roles">Roles</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#training">Training</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap" id="top">
+<!-- INTRO: change your headline, introduction text and the two buttons here. -->
+<div class="hero">
+<div>
+<div class="badge"><i></i>Open to Data, AI and Analytics Roles</div>
+<h1>Hello, I’m Amin. I turn data into decisions that teams can act on.</h1>
+<p>Data professional with hands-on experience in Power BI, SQL, Python and Excel. I build dashboards and reports that support better decisions, and I am developing my skills in data engineering and AI through practical projects.</p>
+<div class="btns"><a class="btn p" href="#projects">View My Projects</a><a class="btn s" href="#contact">Contact Me</a></div>
+</div>
+<aside class="card me" aria-label="Quick facts">
+<div class="av" aria-hidden="true">AK</div>
+<h2>Muhammad Amin Khalili</h2>
+<p>Semenyih, Selangor, Malaysia</p>
+<div class="chips"><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Python</span><span class="chip">R</span></div>
+</aside>
+</div>
+
+<!-- ROLES: each <div class="card sk"> is one card. Copy a whole card to add another. -->
+<section id="roles">
+<div class="sh"><h2>Roles I Am Seeking</h2><p>Data analytics is my strongest area. I am building skills in data engineering and AI through projects.</p></div>
+<div class="grid">
+<div class="card sk"><h3>Data Analyst and Business Intelligence</h3><p>I turn raw data into dashboards and KPI reports that teams can use. I have done this in Power BI, SQL and Excel at H2O DataTech and in my fraud and retail projects.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">KPI Reporting</span></div></div>
+<div class="card sk"><h3>Data Engineering (Learning)</h3><p>Entry level, with experience through personal projects. In my Retail Intelligence Platform I practised ETL, FastAPI and SQL, and my fraud project used PostgreSQL with more than 6 million transactions. I am keen to grow in this area.</p><div class="chips"><span class="chip">ETL</span><span class="chip">PostgreSQL</span><span class="chip">Python</span><span class="chip">FastAPI</span></div></div>
+<div class="card sk"><h3>AI and Machine Learning (Learning)</h3><p>Entry level. At RetailAIM I label retail product images for AI and computer vision datasets, which shows me how AI training data is prepared. I have also tried machine learning forecasting in a personal project and studied AI at university.</p><div class="chips"><span class="chip">Data Annotation</span><span class="chip">Computer Vision Data</span><span class="chip">Forecasting</span></div></div>
+<div class="card sk"><h3>Also Open To: People and Talent Analytics</h3><p>The same skills apply to people data. I can clean, validate and report on information such as hiring pipelines, headcount and turnover for HR, people analytics and talent acquisition teams.</p><div class="chips"><span class="chip">Dashboards</span><span class="chip">Data Validation</span><span class="chip">KPI Reporting</span><span class="chip">Communication</span></div></div>
+</div>
+</section>
+
+<!-- PROJECTS: to add a new project, copy one whole <article class="card proj"> ... </article> block, paste it below the last one, then change the title, text and tags. -->
+<section id="projects">
+<div class="sh"><h2>Projects</h2><p>Three projects built with real-world style datasets.</p></div>
+<div class="grid">
+<article class="card proj">
+<h3>Financial Fraud Monitoring Dashboard</h3>
+<p class="sub">Identifying where fraud occurs and how large the problem is.</p>
+<ul><li>Analysed more than 6 million transactions to identify fraud patterns and estimate a fraud rate of 0.13%.</li><li>Built an interactive Power BI dashboard with KPI monitoring, risk segmentation and transaction-level analysis.</li></ul>
+<div class="chips"><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">Power BI</span></div>
+</article>
+<article class="card proj">
+<h3>Retail Intelligence Platform</h3>
+<p class="sub">A single platform for KPI tracking and sales forecasting.</p>
+<ul><li>Developed a full-stack retail analytics platform covering ETL, FastAPI, Streamlit and machine learning.</li><li>Built an interactive dashboard with dynamic filters for product, country and trend analysis.</li></ul>
+<div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">SQL</span></div>
+</article>
+<article class="card proj">
+<h3>GoMart Retail Sales Analysis</h3>
+<p class="sub">Sales and customer trends presented clearly.</p>
+<ul><li>Analysed sales and customer datasets to identify trends and key KPIs.</li><li>Cleaned and visualised the data in Excel and Power BI to support operational improvements and customer insights.</li></ul>
+<div class="chips"><span class="chip">Excel</span><span class="chip">Power BI</span></div>
+</article>
+</div>
+<p style="margin-top:1.25rem;color:var(--muted)">More of my code is available on <a href="https://github.com/Min0627" target="_blank" rel="noopener">GitHub</a>.</p>
+</section>
+
+<!-- WORK EXPERIENCE: each <div class="card job"> is one entry on the timeline. Copy one to add a new job. Put the newest at the top. -->
+<section id="experience">
+<div class="sh"><h2>Work Experience</h2><p>Most recent first.</p></div>
+<div class="tl">
+<div class="card job"><time>July 2026 – Present</time><h3>Data Associate (Contract)</h3><p class="co">RetailAIM Malaysia Sdn. Bhd., Bangsar South</p><ul><li>Annotate and label FMCG retail product images for AI and computer vision datasets, following defined guidelines.</li><li>Manage assigned datasets systematically to keep them consistent and completed on time.</li></ul></div>
+<div class="card job"><time>August 2025 – March 2026</time><h3>Junior Data Analyst (Contract)</h3><p class="co">H2O DataTech Sdn. Bhd., Bangsar</p><ul><li>Cleaned, transformed and validated data using Excel and Power BI to improve data quality and reporting accuracy.</li><li>Designed and maintained interactive Power BI dashboards to track KPIs, identify trends and monitor operational performance.</li></ul></div>
+<div class="card job"><time>July – October 2023</time><h3>Internship Trainee</h3><p class="co">United Straits M&amp;E Sdn. Bhd., Petaling Jaya</p><ul><li>Contributed to a 15% reduction in energy usage across two commercial buildings (LaLaport and Prudential) by assisting with HVAC adjustments and performance monitoring.</li><li>Reduced HVAC system failures by 20% by flagging anomalies in performance data, which enabled proactive repairs.</li></ul></div>
+<div class="card job"><time>3 – 17 March 2023</time><h3>Event Supervisor (Part-Time)</h3><p class="co">S P Setia, Setia Ecowalk, Semenyih</p><ul><li>Maintained seamless event execution with zero operational disruptions by proactively checking equipment, signage and attendee flow.</li><li>Ensured 100% vendor punctuality by conducting pre-event confirmations and managing on-site arrival schedules.</li></ul></div>
+<div class="card job"><time>April – May 2019</time><h3>Pastry Chef Assistant (Part-Time)</h3><p class="co">Pulse Grande Hotel, Putrajaya</p><ul><li>Monitored inventory for more than 50 ingredients, maintaining optimal stock, reducing waste by 15% and ensuring 100% ingredient availability during peak demand.</li><li>Collaborated with the lead pastry chef on catering projects for over 500 guests, meeting deadlines while maintaining a 98% quality satisfaction rate.</li></ul></div>
+</div>
+</section>
+
+<!-- EDUCATION: same pattern as Work Experience. Copy a <div class="card job"> block to add another. -->
+<section id="education">
+<div class="sh"><h2>Education</h2></div>
+<div class="tl">
+<div class="card job"><time>October 2020 – August 2024</time><h3>Bachelor of Mechanical Engineering (Hons.)</h3><p class="co">Universiti Kebangsaan Malaysia (UKM), Bangi, Selangor</p><ul><li>Relevant coursework: Computer Programming (C++), Numerical Methods, Data Analytics and Management, Engineering Economics, Artificial Intelligence and Project Management.</li><li>Participated in the Digital Poster Competition on Machine Learning for Engineering and Society.</li></ul></div>
+<div class="card job"><time>May 2018 – May 2020</time><h3>Matriculation Programme (Applied Science)</h3><p class="co">Selangor Matriculation College, Banting, Selangor</p><ul><li>Coursework: Computer Science, Programming Languages (Java), Database and Calculus.</li><li>Served as a PAL Leader for Physics, coordinating study sessions to help peers understand complex concepts.</li></ul></div>
+</div>
+</section>
+
+<!-- TRAINING AND CERTIFICATIONS: copy a <div class="card job"> block to add a new course or certificate. -->
+<section id="training">
+<div class="sh"><h2>Training and Certifications</h2></div>
+<div class="tl">
+<div class="card job"><time>November 2025 – February 2026</time><h3>Product Management Bootcamp</h3><p class="co">General Assembly</p><ul><li>Covered product strategy, market analysis, customer research and Figma.</li></ul></div>
+<div class="card job"><time>1 – 24 July 2025</time><h3>Data Analytics with Power BI</h3><p class="co">K-Youth Development Programme (Excelerate)</p><ul><li>Covered data visualisation, data cleaning, Power BI, Excel for analytics and career success development.</li></ul></div>
+</div>
+</section>
+
+<!-- SKILLS: each <span class="chip">Name</span> is one small tag. Copy it to add a skill, delete it to remove one. -->
+<section id="skills">
+<div class="sh"><h2>Skills</h2></div>
+<div class="grid">
+<div class="card sk"><h3>Technical Skills</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Excel (Pivot Tables, Power Query)</span><span class="chip">Python (Pandas)</span><span class="chip">R (Basic Statistics)</span></div></div>
+<div class="card sk"><h3>Data and Analytics</h3><div class="chips"><span class="chip">Data Cleaning</span><span class="chip">Data Transformation</span><span class="chip">Data Validation</span><span class="chip">Data Visualisation</span><span class="chip">Exploratory Data Analysis</span><span class="chip">KPI Reporting</span></div></div>
+<div class="card sk"><h3>Soft Skills</h3><div class="chips"><span class="chip">Problem-Solving</span><span class="chip">Analytical Thinking</span><span class="chip">Attention to Detail</span><span class="chip">Communication</span><span class="chip">Teamwork</span></div></div>
+<div class="card sk"><h3>Languages</h3><div class="chips"><span class="chip">Malay (Native)</span><span class="chip">English (Proficient)</span></div></div>
+</div>
+</section>
+
+<!-- CONTACT: change the email and links in the buttons below. Also change the email in the script at the bottom (search for amin.khalili0612). -->
+<div class="contact" id="contact">
+<h2>Let’s Work Together</h2>
+<p>I am open to Data Analyst, Data Engineering and AI roles, as well as People Analytics and Talent Acquisition Analytics roles. Please send me a message and I will reply as soon as possible. References are available upon request.</p>
+<div class="btns">
+<a class="btn p" href="mailto:amin.khalili0612@gmail.com">Email Me</a>
+<button class="btn s" type="button" id="copy">Copy Email</button>
+<a class="btn s" href="https://linkedin.com/in/muhammad-amin-khalili" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn s" href="https://github.com/Min0627" target="_blank" rel="noopener">GitHub</a>
+</div>
+<span id="msg" role="status"></span>
+</div>
+</main>
+<footer>© 2026 Muhammad Amin Khalili Bin Mohd Noor Bihisham</footer>
+
+<script>
+(function(){
+document.getElementById('copy').addEventListener('click',function(){
+var m=document.getElementById('msg'),e='amin.khalili0612@gmail.com';
+try{navigator.clipboard.writeText(e).then(function(){m.textContent='Email address copied.'},function(){m.textContent='Copy failed. Email: '+e})}
+catch(x){m.textContent='Copy failed. Email: '+e}
+});
+var links=document.querySelectorAll('nav a');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section[id],#contact').forEach(function(s){io.observe(s)});
+}
+})();
+</script>
+</body>
+</html>
