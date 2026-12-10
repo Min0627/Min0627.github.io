@@ -806,6 +806,16 @@ img {
   transform: translateX(5px);
 }
 
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+a.text-link:hover {
+  text-decoration: underline;
+}
+
 /* Project images */
 
 .project-thumb {
@@ -818,13 +828,23 @@ img {
   margin-bottom: 18px;
 }
 
-.modal-image {
-  display: none;
+.modal-gallery {
+  display: grid;
+  gap: 12px;
   margin: 18px 0 4px;
 }
 
-.modal-image img {
+.modal-gallery:empty {
+  display: none;
+}
+
+.modal-gallery a {
+  display: block;
+}
+
+.modal-gallery img {
   width: 100%;
+  display: block;
   border-radius: 12px;
   border: 1px solid var(--line);
 }
@@ -1606,16 +1626,16 @@ dialog::backdrop {
 
       <div class="avatar">
         <span aria-hidden="true">AK</span>
-        <img src="images/profile.png" alt="Portrait of Muhammad Amin Khalili" width="150" height="214" onerror="this.remove()">
+        <img src="images/profile.jpg" alt="Portrait of Muhammad Amin Khalili" width="150" height="214" onerror="this.remove()">
       </div>
 
       <h2>Muhammad Amin Khalili</h2>
 
       <p class="location">⌖ Semenyih, Selangor, Malaysia</p>
 
-      <div class="financial-fraud-divider"></div>
+      <div class="profile-divider"></div>
 
-      <p class="financial-fraud-label">My Core Toolkit</p>
+      <p class="profile-label">My Core Toolkit</p>
 
       <div class="chips">
         <span class="chip">Power BI</span>
@@ -1626,7 +1646,7 @@ dialog::backdrop {
         <span class="chip">FastAPI</span>
       </div>
 
-      <div class="financial-fraud-divider"></div>
+      <div class="profile-divider"></div>
 
       <p class="profile-label">Areas of Interest</p>
 
@@ -1651,7 +1671,7 @@ dialog::backdrop {
 <section class="stats" aria-label="Portfolio statistics">
 
   <div class="stat">
-    <div class="stat-number" data-count="3">0</div>
+    <div class="stat-number" data-count="5">0</div>
     <p>Featured Projects</p>
   </div>
 
@@ -1801,9 +1821,12 @@ dialog::backdrop {
 
       <div class="project-footer">
         <span class="project-number">FINANCIAL ANALYTICS</span>
-        <button class="text-link" data-project="fraud">
-          Explore project <span>→</span>
-        </button>
+        <div class="footer-actions">
+          <a class="text-link" href="https://github.com/Min0627/fraud-analyst-project" target="_blank" rel="noopener noreferrer">Code ↗</a>
+          <button class="text-link" data-project="fraud">
+            Explore project <span>→</span>
+          </button>
+        </div>
       </div>
 
     </article>
@@ -1836,9 +1859,12 @@ dialog::backdrop {
 
       <div class="project-footer">
         <span class="project-number">RETAIL ANALYTICS</span>
-        <button class="text-link" data-project="retail">
-          Explore project <span>→</span>
-        </button>
+        <div class="footer-actions">
+          <a class="text-link" href="https://github.com/Min0627/retail-intelligence-platform" target="_blank" rel="noopener noreferrer">Code ↗</a>
+          <button class="text-link" data-project="retail">
+            Explore project <span>→</span>
+          </button>
+        </div>
       </div>
 
     </article>
@@ -1877,6 +1903,84 @@ dialog::backdrop {
 
     </article>
 
+    <article class="card project reveal">
+
+      <div class="project-top">
+        <div class="project-icon">◍</div>
+        <span class="project-number">PROJECT 04</span>
+      </div>
+
+      <img class="project-thumb" src="images/carbon-sectors.png" alt="Sector share and trend charts from the carbon emission dashboard" loading="lazy">
+
+      <h3>Carbon Emission Dashboard</h3>
+
+      <p class="project-description">
+        Interactive dashboard for exploring global carbon emission trends.
+      </p>
+
+      <ul class="project-points">
+        <li>Built a multi-page Streamlit app covering overview, country, sector and world map analysis.</li>
+        <li>Added time-series forecasting with Prophet and a scenario simulation page.</li>
+        <li>Cleaned and prepared the emissions dataset using Pandas.</li>
+      </ul>
+
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">Streamlit</span>
+        <span class="chip">Plotly</span>
+        <span class="chip">Prophet</span>
+      </div>
+
+      <div class="project-footer">
+        <span class="project-number">CLIMATE ANALYTICS</span>
+        <div class="footer-actions">
+          <a class="text-link" href="https://github.com/Min0627/carbon-emission-dashboard" target="_blank" rel="noopener noreferrer">Code ↗</a>
+          <button class="text-link" data-project="carbon">
+            Explore project <span>→</span>
+          </button>
+        </div>
+      </div>
+
+    </article>
+
+    <article class="card project reveal">
+
+      <div class="project-top">
+        <div class="project-icon">◧</div>
+        <span class="project-number">PROJECT 05</span>
+      </div>
+
+      <h3>E-commerce Customer Intelligence</h3>
+
+      <p class="project-description">
+        Analytics workflow for revenue KPIs and customer segmentation.
+      </p>
+
+      <ul class="project-points">
+        <li>Designed a PostgreSQL schema with SQL queries for revenue, orders, average order value and repeat rate.</li>
+        <li>Used Python for RFM customer scoring, with optional KMeans clustering.</li>
+        <li>Prepared SQL views and a data model guide for a Power BI dashboard.</li>
+      </ul>
+
+      <div class="chips">
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Python</span>
+        <span class="chip">Power BI</span>
+      </div>
+
+      <div class="project-footer">
+        <span class="project-number">CUSTOMER ANALYTICS</span>
+        <div class="footer-actions">
+          <a class="text-link" href="https://github.com/Min0627/ecommerce-customer-intelligence" target="_blank" rel="noopener noreferrer">Code ↗</a>
+          <button class="text-link" data-project="ecommerce">
+            Explore project <span>→</span>
+          </button>
+        </div>
+      </div>
+
+    </article>
+
   </div>
 
   <div style="margin-top:25px" class="reveal">
@@ -1902,9 +2006,7 @@ dialog::backdrop {
 
     <p id="modalDescription"></p>
 
-    <a class="modal-image" id="modalImage" href="images/financial-fraud-dashboard.png" target="_blank" rel="noopener noreferrer">
-      <img src="" alt="">
-    </a>
+    <div class="modal-gallery" id="modalGallery"></div>
 
     <h3>Objectives</h3>
     <ul id="modalObjectives"></ul>
@@ -1916,10 +2018,10 @@ dialog::backdrop {
     <div class="chips" id="modalTechnologies"></div>
 
     <div style="margin-top:25px">
-      <a class="btn btn-primary"
+      <a class="btn btn-primary" id="modalRepo"
          href="https://github.com/Min0627"
          target="_blank" rel="noopener noreferrer">
-        View GitHub Profile <span class="btn-arrow">↗</span>
+        View on GitHub <span class="btn-arrow">↗</span>
       </a>
     </div>
 
@@ -2711,6 +2813,10 @@ dialog::backdrop {
   const projects = {
 
     fraud: {
+      repo: "https://github.com/Min0627/fraud-analyst-project",
+      images: [
+        { src: "images/financial-fraud-dashboard.png", alt: "Financial Fraud Monitoring Dashboard built in Power BI" }
+      ],
       title: "Financial Fraud Monitoring Dashboard",
 
       description:
@@ -2735,6 +2841,7 @@ dialog::backdrop {
     },
 
     retail: {
+      repo: "https://github.com/Min0627/retail-intelligence-platform",
       title: "Retail Intelligence Platform",
 
       description:
@@ -2756,6 +2863,63 @@ dialog::backdrop {
         "Streamlit",
         "SQL",
         "ETL"
+      ]
+    },
+
+    carbon: {
+      repo: "https://github.com/Min0627/carbon-emission-dashboard",
+      images: [
+        { src: "images/carbon-intro.png", alt: "Carbon Emission Intelligence dashboard introduction page" },
+        { src: "images/carbon-sectors.png", alt: "Sector share and trend charts in the carbon emission dashboard" },
+        { src: "images/carbon-map.png", alt: "World map and top emitters in the carbon emission dashboard" }
+      ],
+      title: "Carbon Emission Dashboard",
+
+      description:
+        "An interactive analytics dashboard for exploring global carbon emission trends, comparing countries and sectors, and forecasting future emissions.",
+
+      objectives: [
+        "Explore global carbon emission trends over time.",
+        "Compare countries and sectors to identify the largest contributors.",
+        "Forecast future emissions using time-series modelling.",
+        "Let users test reduction assumptions through scenario simulation."
+      ],
+
+      approach:
+        "Cleaned and prepared the data with Pandas, built interactive charts with Plotly and used Prophet for time-series forecasting. The dashboard is organised as a multi-page Streamlit app with overview, country, sector, forecast, scenario and world map pages.",
+
+      technologies: [
+        "Python",
+        "Streamlit",
+        "Pandas",
+        "Plotly",
+        "Prophet"
+      ]
+    },
+
+    ecommerce: {
+      repo: "https://github.com/Min0627/ecommerce-customer-intelligence",
+      title: "E-commerce Customer Intelligence",
+
+      description:
+        "An analytics workflow that stores e-commerce transaction data in PostgreSQL, calculates revenue KPIs and segments customers using RFM scoring.",
+
+      objectives: [
+        "Build a reproducible workflow from raw data to business insights.",
+        "Calculate revenue, order and repeat-rate KPIs with SQL.",
+        "Segment customers using RFM scoring and optional KMeans clustering.",
+        "Prepare a data model and queries for Power BI reporting."
+      ],
+
+      approach:
+        "Stored transactional data in PostgreSQL, calculated KPIs and RFM views with SQL, and scored customers in Python before writing the segments back to the database. The repository also includes queries and a modelling guide for building the Power BI dashboard.",
+
+      technologies: [
+        "PostgreSQL",
+        "SQL",
+        "Python",
+        "Power BI",
+        "RFM Segmentation"
       ]
     },
 
@@ -2803,15 +2967,29 @@ dialog::backdrop {
     document.getElementById("modalApproach").textContent =
       project.approach;
 
-    // Dashboard image: shown only for the fraud project
-    const modalImage = document.getElementById("modalImage");
-    modalImage.style.display = key === "fraud" ? "block" : "none";
+    // Screenshots: each project can list its own images
+    const gallery = document.getElementById("modalGallery");
+    gallery.replaceChildren();
 
-    if (key === "fraud") {
-      const modalImg = modalImage.querySelector("img");
-      modalImg.src = "images/financial-fraud-dashboard.png";
-      modalImg.alt = "Financial Fraud Monitoring Dashboard built in Power BI";
-    }
+    (project.images || []).forEach(function (item) {
+
+      const link = document.createElement("a");
+      link.href = item.src;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.alt;
+      img.loading = "lazy";
+
+      link.appendChild(img);
+      gallery.appendChild(link);
+
+    });
+
+    document.getElementById("modalRepo").href =
+      project.repo || "https://github.com/Min0627";
 
     const objectiveList =
       document.getElementById("modalObjectives");
