@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -503,13 +502,16 @@ img {
   filter: blur(10px);
 }
 
+/* Profile photo (portrait frame) */
+
 .avatar {
   position: relative;
   z-index: 1;
-  width: 112px;
-  height: 112px;
+  width: 150px;
+  height: 214px;
   margin: 0 auto 20px;
-  border-radius: 32px;
+  border-radius: 26px;
+  overflow: hidden;
   display: grid;
   place-items: center;
   background: linear-gradient(145deg, #3979d5, #8bc7ff);
@@ -518,12 +520,21 @@ img {
   font-size: 39px;
   font-weight: 800;
   box-shadow: 0 15px 35px rgba(57,121,213,.27);
-  transform: rotate(-4deg);
+  transform: none;
   transition: transform .4s;
 }
 
 .profile-card:hover .avatar {
-  transform: rotate(0) scale(1.05);
+  transform: scale(1.03);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .profile-card h2 {
@@ -793,6 +804,29 @@ img {
 
 .text-link:hover span {
   transform: translateX(5px);
+}
+
+/* Project images */
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.modal-image {
+  display: none;
+  margin: 18px 0 4px;
+}
+
+.modal-image img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
 }
 
 /* Project detail modal */
@@ -1146,203 +1180,7 @@ dialog::backdrop {
 }
 
 /* =====================================
-   16. RESPONSIVE
-===================================== */
-
-@media(max-width: 950px) {
-  .nav-links {
-    gap: 0;
-  }
-
-  .nav-links a {
-    padding: 9px 8px;
-    font-size: 11px;
-  }
-
-  .hero {
-    gap: 30px;
-  }
-
-  .project-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-}
-
-@media(max-width: 760px) {
-  .container {
-    width: min(100% - 34px, 560px);
-  }
-
-  .navbar {
-    height: 67px;
-  }
-
-  .menu-toggle {
-    display: grid;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 67px;
-    left: 0;
-    right: 0;
-    padding: 14px 18px 20px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-md);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-  }
-
-  .nav-links.open {
-    display: flex;
-    animation: menuEnter .2s ease;
-  }
-
-  .nav-links a {
-    padding: 12px 14px;
-    font-size: 13px;
-  }
-
-  @keyframes menuEnter {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 65px 0 45px;
-    gap: 45px;
-    min-height: auto;
-  }
-
-  .hero h1 {
-    font-size: clamp(40px, 11vw, 58px);
-    letter-spacing: -2.5px;
-  }
-
-  .profile-wrap {
-    max-width: 420px;
-    width: 100%;
-    margin: auto;
-  }
-
-  .section {
-    padding-top: 80px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .stat:nth-child(2) {
-    border-right: 0;
-  }
-
-  .stat:nth-child(-n+2) {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .grid,
-  .skill-grid,
-  .education-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .contact-section {
-    margin-top: 80px;
-  }
-}
-
-@media(max-width: 480px) {
-  .brand {
-    font-size: 14px;
-  }
-
-  .brand-icon {
-    width: 35px;
-    height: 35px;
-  }
-
-  .hero h1 {
-    font-size: 42px;
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
-  }
-
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project {
-    min-height: 290px;
-  }
-
-  .timeline {
-    padding-left: 25px;
-  }
-
-  .timeline-item {
-    padding: 20px;
-  }
-
-  .timeline-item::before {
-    left: -25px;
-  }
-
-  .timeline::before {
-    left: 7px;
-  }
-
-  .float-label.top {
-    right: -2px;
-  }
-
-  .float-label.bottom {
-    left: -2px;
-  }
-
-  .footer-inner {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .footer-links {
-    justify-content: center;
-  }
-}
-
-/* =====================================
-   17. REDUCED MOTION
-===================================== */
-
-@media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-
-/* =====================================
-   VOLUNTEER EXPERIENCE
+   16. VOLUNTEER EXPERIENCE
 ===================================== */
 
 .volunteer-section {
@@ -1454,13 +1292,175 @@ dialog::backdrop {
   font-weight: 700;
 }
 
-@media (max-width: 760px) {
-  .volunteer-section {
-    padding-top: 80px;
+/* =====================================
+   17. RESPONSIVE
+===================================== */
+
+@media(max-width: 950px) {
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-links a {
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2,1fr);
   }
 }
 
-@media (max-width: 480px) {
+@media(max-width: 760px) {
+  .container {
+    width: min(100% - 34px, 560px);
+  }
+
+  .navbar {
+    height: 67px;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 67px;
+    left: 0;
+    right: 0;
+    padding: 14px 18px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .nav-links.open {
+    display: flex;
+    animation: menuEnter .2s ease;
+  }
+
+  .nav-links a {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  @keyframes menuEnter {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 0 45px;
+    gap: 45px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 11vw, 58px);
+    letter-spacing: -2.5px;
+  }
+
+  .profile-wrap {
+    max-width: 420px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .section {
+    padding-top: 80px;
+  }
+
+  .volunteer-section {
+    padding-top: 80px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .stat:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .grid,
+  .skill-grid,
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .contact-section {
+    margin-top: 80px;
+  }
+}
+
+@media(max-width: 480px) {
+  .brand {
+    font-size: 14px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project {
+    min-height: 290px;
+  }
+
+  .timeline {
+    padding-left: 25px;
+  }
+
+  .timeline-item {
+    padding: 20px;
+  }
+
+  .timeline-item::before {
+    left: -25px;
+  }
+
+  .timeline::before {
+    left: 7px;
+  }
+
+  .float-label.top {
+    right: -2px;
+  }
+
+  .float-label.bottom {
+    left: -2px;
+  }
+
   .volunteer-card {
     flex-direction: column;
     padding: 21px;
@@ -1469,8 +1469,36 @@ dialog::backdrop {
   .volunteer-date {
     white-space: normal;
   }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
 }
 
+/* =====================================
+   18. REDUCED MOTION
+===================================== */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
 </style>
 </head>
 
@@ -1576,7 +1604,10 @@ dialog::backdrop {
 
     <div class="profile-card">
 
-      <div class="avatar" aria-hidden="true">AK</div>
+      <div class="avatar">
+        <span aria-hidden="true">AK</span>
+        <img src="images/profile.jpg" alt="Portrait of Muhammad Amin Khalili" width="150" height="214" onerror="this.remove()">
+      </div>
 
       <h2>Muhammad Amin Khalili</h2>
 
@@ -1625,7 +1656,7 @@ dialog::backdrop {
   </div>
 
   <div class="stat">
-    <div class="stat-number" data-count="6" suffix="+">0</div>
+    <div class="stat-number" data-count="6" data-suffix="+">0</div>
     <p>Million Transactions Analysed</p>
   </div>
 
@@ -1748,6 +1779,8 @@ dialog::backdrop {
         <span class="project-number">PROJECT 01</span>
       </div>
 
+      <img class="project-thumb" src="images/financial-fraud-dashboard.png" alt="Power BI dashboard showing fraud rate, risk levels and high-risk transactions" loading="lazy">
+
       <h3>Financial Fraud Monitoring Dashboard</h3>
 
       <p class="project-description">
@@ -1869,6 +1902,10 @@ dialog::backdrop {
 
     <p id="modalDescription"></p>
 
+    <a class="modal-image" id="modalImage" href="images/financial-fraud-dashboard.png" target="_blank" rel="noopener noreferrer">
+      <img src="" alt="">
+    </a>
+
     <h3>Objectives</h3>
     <ul id="modalObjectives"></ul>
 
@@ -1918,12 +1955,11 @@ dialog::backdrop {
 
       <ul>
         <li>
-          Annotate and label FMCG retail shelf images for AI and computer vision datasets using 
+          Annotate and label FMCG retail shelf images for AI and computer vision datasets using
           bounding box (LabelImg) and polygon annotation, keeping labels accurate and consistent.
-
         </li>
         <li>
-          Audit AI image recognition results by marking campaign products as present or not present, 
+          Audit AI image recognition results by marking campaign products as present or not present,
           and review store appeals by comparing detected and claimed products in shelf photos.
         </li>
       </ul>
@@ -2099,7 +2135,7 @@ dialog::backdrop {
           coordinating peer learning sessions.
         </li>
         <li>
-          Choreographed, led, and performed a wide range of dance routines for college events, 
+          Choreographed, led, and performed a wide range of dance routines for college events,
           culminating in a spotlight performance.
         </li>
       </ul>
@@ -2253,7 +2289,6 @@ dialog::backdrop {
 
 </section>
 
-
 <!-- =================================
      VOLUNTEER EXPERIENCE
 ================================= -->
@@ -2298,7 +2333,6 @@ dialog::backdrop {
   </div>
 </section>
 
-
 <!-- =================================
      CONTACT
 ================================= -->
@@ -2329,6 +2363,12 @@ dialog::backdrop {
     <button class="btn btn-outline" id="copyEmail">
       Copy Email
     </button>
+
+    <a class="btn btn-outline"
+       href="https://wa.me/ItzMinAK"
+       target="_blank" rel="noopener noreferrer">
+      WhatsApp ↗
+    </a>
 
     <a class="btn btn-outline"
        href="https://linkedin.com/in/muhammad-amin-khalili"
@@ -2625,6 +2665,8 @@ dialog::backdrop {
 
       if (progress < 1) {
         requestAnimationFrame(update);
+      } else {
+        element.textContent = target.toLocaleString() + suffix;
       }
 
     }
@@ -2761,6 +2803,16 @@ dialog::backdrop {
     document.getElementById("modalApproach").textContent =
       project.approach;
 
+    // Dashboard image: shown only for the fraud project
+    const modalImage = document.getElementById("modalImage");
+    modalImage.style.display = key === "fraud" ? "block" : "none";
+
+    if (key === "fraud") {
+      const modalImg = modalImage.querySelector("img");
+      modalImg.src = "images/financial-fraud-dashboard.png";
+      modalImg.alt = "Financial Fraud Monitoring Dashboard built in Power BI";
+    }
+
     const objectiveList =
       document.getElementById("modalObjectives");
 
@@ -2854,5 +2906,3 @@ dialog::backdrop {
 
 </body>
 </html>
-
-
