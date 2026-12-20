@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f8ff">
+<meta name="description" content="About Muhammad Amin Khalili — experience, education, training, skills and volunteer work.">
+<title>About | Muhammad Amin Khalili</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- All colours, fonts and layout live in style.css (shared with index.html) -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="ambient" aria-hidden="true">
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+</div>
+
+<!-- =================================
+     NAVIGATION
+================================= -->
+
+<header class="header">
+  <div class="container navbar">
+
+    <a class="brand" href="index.html" aria-label="Back to home">
+      <span class="brand-icon">AK</span>
+      <span>Amin Khalili.</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="#profile" class="active">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#training">Training</a>
+      <a href="#skills">Skills</a>
+      <a href="#volunteer">Volunteer</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle"
+        aria-label="Switch to dark mode"
+        title="Toggle colour theme">
+        <span class="theme-icon" id="themeIcon">☾</span>
+      </button>
+
+      <button class="icon-btn menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        <span id="menuIcon">☰</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+<!-- =================================
+     ABOUT ME
+================================= -->
+
+<section class="about-hero" id="profile">
+
+  <div class="about-copy">
+
+    <span class="eyebrow">About Me</span>
+
+    <h1>The person behind <span class="gradient-text">the data.</span></h1>
+
+    <p>
+      I studied Mechanical Engineering at Universiti Kebangsaan Malaysia,
+      where my coursework included programming, numerical methods and data
+      analytics. After graduating in 2024, I moved into data roles, starting
+      with data cleaning and Power BI reporting as a Junior Data Analyst.
+    </p>
+
+    <p>
+      Today I work as a Data Associate on AI and computer vision datasets,
+      and I build personal projects in Python, SQL and Streamlit to grow
+      towards data engineering and AI. Outside of work, I volunteered at
+      the 20th SUKMA Games and have choreographed and performed dance
+      routines at college events.
+    </p>
+
+    <div class="facts">
+      <div class="fact"><span>Location</span><strong>Semenyih, Selangor, Malaysia</strong></div>
+      <div class="fact"><span>Current Role</span><strong>Data Associate (Contract), RetailAIM</strong></div>
+      <div class="fact"><span>Education</span><strong>B.Eng. Mechanical Engineering (Hons.), UKM</strong></div>
+      <div class="fact"><span>Languages</span><strong>Malay (Native), English (Proficient)</strong></div>
+      <div class="fact"><span>Main Focus</span><strong>Data analytics, growing in data engineering and AI</strong></div>
+      <div class="fact"><span>Open To</span><strong>Data Analyst, Data Engineering, AI and People Analytics roles</strong></div>
+    </div>
+
+    <div class="about-links">
+      <a class="btn btn-primary" href="mailto:amin.khalili0612@gmail.com">Email Me</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/muhammad-amin-khalili" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="btn btn-outline" href="https://github.com/Min0627" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+
+  </div>
+
+  <div class="about-portrait-wrap">
+    <div class="about-portrait">
+      <span aria-hidden="true">AK</span>
+      <img src="images/profile.png" alt="Portrait of Muhammad Amin Khalili" width="320" height="427" onerror="this.remove()">
+    </div>
+  </div>
+
+</section>
+
+<!-- =================================
+     EXPERIENCE
+================================= -->
+
+<section class="section" id="experience">
+
+  <div class="section-heading reveal">
+    <span class="eyebrow">Professional Journey</span>
+    <h2>Work <span class="gradient-text">Experience</span></h2>
+    <p>
+      My employment journey across data, engineering,
+      operations and customer-facing environments.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <article class="card timeline-item reveal">
+
+      <span class="timeline-date">July 2026 – Present</span>
+
+      <h3>Data Associate (Contract)</h3>
+
+      <p class="timeline-company">
+        RetailAIM Malaysia Sdn. Bhd. · Bangsar, Kuala Lumpur
+      </p>
+
+      <ul>
+        <li>
+          Annotate and label FMCG retail shelf images for AI and computer vision datasets using
+          bounding box (LabelImg) and polygon annotation, keeping labels accurate and consistent.
+        </li>
+        <li>
+          Audit AI image recognition results by marking campaign products as present or not present,
+          and review store appeals by comparing detected and claimed products in shelf photos.
+        </li>
+      </ul>
+
+    </article>
+
+    <article class="card timeline-item reveal">
+
+      <span class="timeline-date">August 2025 – March 2026</span>
+
+      <h3>Junior Data Analyst (Contract)</h3>
+
+      <p class="timeline-company">
+        H2O DataTech Sdn. Bhd. · Bangsar, Kuala Lumpur
+      </p>
+
+      <ul>
+        <li>
+          Cleaned and validated data using Excel and Power BI
+          to support data quality and reporting accuracy.
+        </li>
+        <li>
+          Designed and maintained interactive Power BI dashboards
+          to track KPIs, identify trends and monitor operational
+          performance.
+        </li>
+      </ul>
+
+    </article>
+
+    <article class="card timeline-item reveal">
+
+      <span class="timeline-date">July – October 2023</span>
+
+      <h3>Internship Trainee</h3>
+
+      <p class="timeline-company">
+        United Straits M&E Sdn. Bhd. · Petaling Jaya, Selangor
+      </p>
+
+      <ul>
+        <li>
+          Assisted with HVAC adjustments and performance monitoring
+          associated with a reported 15% reduction in energy usage
+          across two commercial buildings.
+        </li>
+        <li>
+          Helped identify HVAC performance anomalies, supporting
+          proactive maintenance and a reported 20% reduction
+          in system failures.
+        </li>
+      </ul>
+
+    </article>
+
+    <article class="card timeline-item reveal">
+
+      <span class="timeline-date">3 – 17 March 2023</span>
+
+      <h3>Event Supervisor (Part-Time)</h3>
+
+      <p class="timeline-company">
+        S P Setia, Semenyih, Selangor
+      </p>
+
+      <ul>
+        <li>
+          Coordinated equipment, signage and attendee flow
+          to support smooth event operations.
+        </li>
+        <li>
+          Conducted vendor confirmations and managed
+          on-site arrival schedules.
+        </li>
+      </ul>
+
+    </article>
+
+    <article class="card timeline-item reveal">
+
+      <span class="timeline-date">April – May 2019</span>
+
+      <h3>Pastry Chef Assistant (Part-Time)</h3>
+
+      <p class="timeline-company">
+        Pulse Grande Hotel, Putrajaya
+      </p>
+
+      <ul>
+        <li>
+          Monitored inventory for more than 50 ingredients,
+          supporting stock availability and reducing waste.
+        </li>
+        <li>
+          Assisted the pastry team with catering projects
+          for more than 500 guests.
+        </li>
+      </ul>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- =================================
+     EDUCATION
+================================= -->
+
+<section class="section" id="education">
+
+  <div class="section-heading reveal">
+    <span class="eyebrow">Academic Background</span>
+    <h2><span class="gradient-text">Education</span></h2>
+    <p>
+      My academic foundation in engineering, mathematics,
+      programming and technology.
+    </p>
+  </div>
+
+  <div class="education-grid">
+
+    <article class="card education-card reveal">
+
+      <div class="card-icon">⌂</div>
+
+      <span class="timeline-date">October 2020 – August 2024</span>
+
+      <h3>Bachelor of Mechanical Engineering (Hons.)</h3>
+
+      <p class="institution">
+        Universiti Kebangsaan Malaysia (UKM)
+      </p>
+
+      <p class="date">Bangi, Selangor</p>
+
+      <ul>
+        <li>
+          Relevant coursework: Computer Programming (C++),
+          Numerical Methods, Data Analytics and Management,
+          Engineering Economics, Artificial Intelligence
+          and Project Management.
+        </li>
+        <li>
+          Participated in the Digital Poster Competition
+          on Machine Learning for Engineering and Society.
+        </li>
+      </ul>
+
+    </article>
+
+    <article class="card education-card reveal">
+
+      <div class="card-icon">⌘</div>
+
+      <span class="timeline-date">May 2018 – May 2020</span>
+
+      <h3>Matriculation Programme (Applied Science)</h3>
+
+      <p class="institution">
+        Selangor Matriculation College
+      </p>
+
+      <p class="date">Banting, Selangor</p>
+
+      <ul>
+        <li>
+          Coursework: Computer Science, Java Programming,
+          Database and Calculus.
+        </li>
+        <li>
+          Served as a PAL Leader for Physics,
+          coordinating peer learning sessions.
+        </li>
+        <li>
+          Choreographed, led, and performed a wide range of dance routines for college events,
+          culminating in a spotlight performance.
+        </li>
+      </ul>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- =================================
+     PROFESSIONAL TRAINING
+================================= -->
+
+<section class="section" id="training">
+
+  <div class="section-heading reveal">
+    <span class="eyebrow">Continuous Learning</span>
+    <h2>Professional <span class="gradient-text">Development</span></h2>
+    <p>
+      Additional training to strengthen my analytical,
+      product and professional capabilities.
+    </p>
+  </div>
+
+  <div class="education-grid">
+
+    <article class="card education-card reveal">
+
+      <div class="card-icon">✧</div>
+
+      <span class="timeline-date">November 2025 – February 2026</span>
+
+      <h3>Product Management Bootcamp</h3>
+
+      <p class="institution">General Assembly</p>
+
+      <ul>
+        <li>Product strategy and management.</li>
+        <li>Market analysis and customer research.</li>
+        <li>Figma and product development fundamentals.</li>
+      </ul>
+
+    </article>
+
+    <article class="card education-card reveal">
+
+      <div class="card-icon">◫</div>
+
+      <span class="timeline-date">1 – 24 July 2025</span>
+
+      <h3>Data Analytics with Power BI</h3>
+
+      <p class="institution">
+        K-Youth Development Programme (Excelerate)
+      </p>
+
+      <ul>
+        <li>Data visualisation and data cleaning.</li>
+        <li>Power BI and Excel for analytics.</li>
+        <li>Professional and career development.</li>
+      </ul>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- =================================
+     SKILLS
+================================= -->
+
+<section class="section" id="skills">
+
+  <div class="section-heading reveal">
+    <span class="eyebrow">My Capabilities</span>
+    <h2>Skills & <span class="gradient-text">Technologies</span></h2>
+    <p>
+      A combination of technical tools, analytical methods
+      and professional capabilities.
+    </p>
+  </div>
+
+  <div class="skill-grid">
+
+    <article class="card skill-card reveal">
+      <div class="skill-heading">
+        <div class="card-icon">⌘</div>
+        <h3>Technical Skills</h3>
+      </div>
+
+      <div class="chips">
+        <span class="chip">SQL</span>
+        <span class="chip">Power BI</span>
+        <span class="chip">Excel</span>
+        <span class="chip">Python (Pandas)</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">Streamlit</span>
+        <span class="chip">R (Basic)</span>
+      </div>
+    </article>
+
+    <article class="card skill-card reveal">
+      <div class="skill-heading">
+        <div class="card-icon">◈</div>
+        <h3>Data & Analytics</h3>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Data Cleaning</span>
+        <span class="chip">Data Transformation</span>
+        <span class="chip">Data Validation</span>
+        <span class="chip">Data Visualisation</span>
+        <span class="chip">Exploratory Analysis</span>
+        <span class="chip">KPI Reporting</span>
+        <span class="chip">Data Processing</span>
+      </div>
+    </article>
+
+    <article class="card skill-card reveal">
+      <div class="skill-heading">
+        <div class="card-icon">◎</div>
+        <h3>Professional Skills</h3>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Problem-Solving</span>
+        <span class="chip">Analytical Thinking</span>
+        <span class="chip">Attention to Detail</span>
+        <span class="chip">Communication</span>
+        <span class="chip">Teamwork</span>
+        <span class="chip">Adaptability</span>
+      </div>
+    </article>
+
+    <article class="card skill-card reveal">
+      <div class="skill-heading">
+        <div class="card-icon">✧</div>
+        <h3>Languages</h3>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Malay — Native</span>
+        <span class="chip">English — Proficient</span>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- =================================
+     VOLUNTEER EXPERIENCE
+================================= -->
+
+<section class="section volunteer-section" id="volunteer">
+  <div class="section-heading reveal">
+    <span class="eyebrow">Community & Leadership</span>
+    <h2>Volunteer <span class="gradient-text">Experience</span></h2>
+    <p>Community involvement and event-support experience beyond my academic and professional work.</p>
+  </div>
+
+  <div class="volunteer-list">
+    <article class="card volunteer-card reveal">
+      <div class="volunteer-icon" aria-hidden="true">🤝</div>
+
+      <div class="volunteer-content">
+        <div class="volunteer-header">
+          <div>
+            <h3>Volunteer / Committee Member</h3>
+            <h4>20th SUKMA Games — National Sports Council of Malaysia (MSN)</h4>
+          </div>
+          <span class="volunteer-date">16–24 September 2022</span>
+        </div>
+
+        <p class="volunteer-description">
+          Supported food-service operations during the 20th SUKMA Games, helping coordinate stock replenishment and meal-service activities for athletes and event officials.
+        </p>
+
+        <ul>
+          <li>Monitored food stock levels and coordinated timely replenishment to help maintain food availability for more than 200 athletes and officials daily.</li>
+          <li>Coordinated kitchen schedules to support smoother meal preparation and delivery during busy event periods.</li>
+        </ul>
+
+        <div class="volunteer-tags">
+          <span>Teamwork</span>
+          <span>Communication</span>
+          <span>Coordination</span>
+          <span>Stock Monitoring</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- =================================
+     CLOSING CALL TO ACTION
+================================= -->
+
+<section class="contact-section reveal" id="connect">
+
+  <span class="eyebrow">Get In Touch</span>
+
+  <h2>
+    Let's talk about<br>
+    <span class="gradient-text">what I can do for you.</span>
+  </h2>
+
+  <p>
+    See my projects on the home page, or get in touch directly.
+  </p>
+
+  <div class="contact-buttons">
+    <a class="btn btn-primary" href="index.html#projects">View My Projects ↗</a>
+    <a class="btn btn-outline" href="mailto:amin.khalili0612@gmail.com">Send Me an Email</a>
+    <a class="btn btn-outline" href="index.html#contact">All Contact Options</a>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+
+    <p>
+      © <span id="year"></span> Muhammad Amin Khalili.
+      Designed with purpose.
+    </p>
+
+    <div class="footer-links">
+      <a href="index.html">← Back to home</a>
+      <a href="mailto:amin.khalili0612@gmail.com">Email</a>
+      <a href="https://github.com/Min0627"
+         target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function () {
+
+  "use strict";
+
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  // ==================================
+  // 1. THEME SWITCHER
+  // ==================================
+
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+
+    const isDark = theme === "dark";
+
+    themeIcon.textContent = isDark ? "☀" : "☾";
+
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    document.querySelector('meta[name="theme-color"]')
+      .setAttribute(
+        "content",
+        isDark ? "#0c1424" : "#f5f8ff"
+      );
+
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+      // Theme remains functional without local storage.
+    }
+  }
+
+  try {
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme);
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setTheme("dark");
+    }
+  } catch (error) {
+    setTheme("light");
+  }
+
+  themeToggle.addEventListener("click", function () {
+    const nextTheme =
+      root.dataset.theme === "dark" ? "light" : "dark";
+
+    setTheme(nextTheme);
+  });
+
+  // ==================================
+  // 2. MOBILE NAVIGATION
+  // ==================================
+
+  const menuToggle = document.getElementById("menuToggle");
+  const menuIcon = document.getElementById("menuIcon");
+  const navLinks = document.getElementById("navLinks");
+
+  function closeMenu() {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    menuIcon.textContent = "☰";
+  }
+
+  menuToggle.addEventListener("click", function () {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+    menuIcon.textContent = isOpen ? "✕" : "☰";
+  });
+
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  // ==================================
+  // 3. SCROLL PROGRESS
+  // ==================================
+
+  const progress = document.getElementById("progress");
+
+  let scrollScheduled = false;
+
+  function updateScroll() {
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = scrollable > 0
+      ? (window.scrollY / scrollable) * 100
+      : 0;
+
+    progress.style.width = percentage + "%";
+
+    scrollScheduled = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!scrollScheduled) {
+      requestAnimationFrame(updateScroll);
+      scrollScheduled = true;
+    }
+  }, { passive: true });
+
+  updateScroll();
+
+  // ==================================
+  // 4. SCROLL REVEAL
+  // ==================================
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window && !reducedMotion) {
+
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(function (element) {
+      element.classList.add("visible");
+    });
+
+  }
+
+  // ==================================
+  // 5. ACTIVE NAVIGATION
+  // ==================================
+
+  const sections = document.querySelectorAll(
+    "main section[id]"
+  );
+
+  const navigationItems = document.querySelectorAll(
+    ".nav-links a"
+  );
+
+  if ("IntersectionObserver" in window) {
+
+    const navigationObserver = new IntersectionObserver(
+      function (entries) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            navigationItems.forEach(function (link) {
+
+              const isActive =
+                link.getAttribute("href") ===
+                "#" + entry.target.id;
+
+              link.classList.toggle("active", isActive);
+
+            });
+
+          }
+
+        });
+
+      },
+      {
+        rootMargin: "-25% 0px -65% 0px"
+      }
+    );
+
+    sections.forEach(function (section) {
+      navigationObserver.observe(section);
+    });
+
+  }
+
+  // ==================================
+  // FOOTER YEAR
+  // ==================================
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+})();
+</script>
+
+</body>
+</html>
