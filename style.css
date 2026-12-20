@@ -1319,12 +1319,19 @@ dialog::backdrop {
   margin-bottom: 22px;
 }
 
+.about-copy {
+  max-width: 640px;
+}
+
 .about-copy p {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.9;
   margin-bottom: 16px;
-  max-width: 620px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .about-portrait {
@@ -1359,7 +1366,6 @@ dialog::backdrop {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin: 26px 0;
-  max-width: 640px;
 }
 
 .fact {
@@ -1410,6 +1416,50 @@ dialog::backdrop {
 
   .about-links .btn {
     width: 100%;
+  }
+}
+
+/* Interests (about.html) */
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.interest-card {
+  padding: 24px 22px;
+}
+
+.interest-card .card-icon {
+  margin-bottom: 14px;
+}
+
+.interest-card h3 {
+  font-family: var(--heading);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.interest-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+@media (max-width: 950px) {
+  .interest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .interest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-copy p {
+    text-align: left;
   }
 }
 
