@@ -119,6 +119,89 @@
   }
   
   
+
+  /* Project cards */
+  .project {
+    padding: 18px 18px 22px;
+    min-height: 0;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .project:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-2);
+  }
+  .project-cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 176px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(57,121,213,.18), rgba(94,203,217,.26));
+  }
+  .project-cover.c2 { background: linear-gradient(135deg, rgba(94,203,217,.24), rgba(57,121,213,.14)); }
+  .project-cover.c3 { background: linear-gradient(135deg, rgba(119,181,248,.28), rgba(129,140,248,.2)); }
+  .project-cover.c4 { background: linear-gradient(135deg, rgba(57,121,213,.2), rgba(129,140,248,.2)); }
+  .project-cover.c5 { background: linear-gradient(135deg, rgba(94,203,217,.2), rgba(119,181,248,.28)); }
+  .project-cover.c6 { background: linear-gradient(135deg, rgba(129,140,248,.22), rgba(94,203,217,.24)); }
+  .project-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(57,121,213,.22) 1px, transparent 0);
+    background-size: 18px 18px;
+    opacity: .5;
+    pointer-events: none;
+  }
+  .project-cover-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    font-size: 34px;
+    color: var(--accent);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    transition: transform .3s ease;
+  }
+  .project:hover .project-cover-icon { transform: scale(1.08) rotate(-4deg); }
+  .project-cover-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform .5s ease;
+  }
+  .project:hover .project-cover-img { transform: scale(1.05); }
+  .project-badge {
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--soft-accent);
+  }
+  .project h3 { font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
+  .project-description { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+  .project-points { margin-bottom: 18px; }
+  .project-points li { font-size: 13.5px; line-height: 1.7; }
+  .project .chips { margin-top: auto; padding-top: 4px; }
+  .project-footer { margin-top: 18px; }
+  @media (prefers-reduced-motion: reduce) {
+    .project:hover, .project:hover .project-cover-img, .project:hover .project-cover-icon { transform: none; }
+  }
   </style>
 </head>
 
@@ -400,13 +483,13 @@
   <div class="project-grid">
 
     <article class="card project reveal" data-type="personal">
-
-      <div class="project-top">
-        <div class="project-icon">◈</div>
-        <span class="project-number">PERSONAL PROJECT</span>
+      <div class="project-cover c1">
+        <img class="project-cover-img" src="images/financial-fraud-dashboard.png" alt="Power BI dashboard showing fraud rate, risk levels and high-risk transactions" loading="lazy">
       </div>
 
-      <img class="project-thumb" src="images/financial-fraud-dashboard.png" alt="Power BI dashboard showing fraud rate, risk levels and high-risk transactions" loading="lazy">
+      
+
+      <span class="project-badge">Personal Project</span>
 
       <h3>Financial Fraud Monitoring Dashboard</h3>
 
@@ -439,11 +522,11 @@
     </article>
 
     <article class="card project reveal" data-type="personal">
-
-      <div class="project-top">
-        <div class="project-icon">▥</div>
-        <span class="project-number">PERSONAL PROJECT</span>
+      <div class="project-cover c2">
+        <div class="project-cover-icon" aria-hidden="true">▥</div>
       </div>
+
+      <span class="project-badge">Personal Project</span>
 
       <h3>Retail Intelligence Platform</h3>
 
@@ -477,11 +560,11 @@
     </article>
 
     <article class="card project reveal" data-type="personal">
-
-      <div class="project-top">
-        <div class="project-icon">◫</div>
-        <span class="project-number">PERSONAL PROJECT</span>
+      <div class="project-cover c3">
+        <div class="project-cover-icon" aria-hidden="true">◫</div>
       </div>
+
+      <span class="project-badge">Personal Project</span>
 
       <h3>GoMart Retail Sales Analysis</h3>
 
@@ -511,13 +594,13 @@
     </article>
 
     <article class="card project reveal" data-type="personal">
-
-      <div class="project-top">
-        <div class="project-icon">◍</div>
-        <span class="project-number">PERSONAL PROJECT</span>
+      <div class="project-cover c4">
+        <img class="project-cover-img" src="images/carbon-sectors.png" alt="Sector share and trend charts from the carbon emission dashboard" loading="lazy">
       </div>
 
-      <img class="project-thumb" src="images/carbon-sectors.png" alt="Sector share and trend charts from the carbon emission dashboard" loading="lazy">
+      
+
+      <span class="project-badge">Personal Project</span>
 
       <h3>Carbon Emission Dashboard</h3>
 
@@ -551,11 +634,11 @@
     </article>
 
     <article class="card project reveal" data-type="personal">
-
-      <div class="project-top">
-        <div class="project-icon">◧</div>
-        <span class="project-number">PERSONAL PROJECT</span>
+      <div class="project-cover c5">
+        <div class="project-cover-icon" aria-hidden="true">◧</div>
       </div>
+
+      <span class="project-badge">Personal Project</span>
 
       <h3>E-commerce Customer Intelligence</h3>
 
@@ -589,11 +672,11 @@
     </article>
 
     <article class="card project reveal" data-type="academic">
-
-      <div class="project-top">
-        <div class="project-icon">✈</div>
-        <span class="project-number">ACADEMIC PROJECT</span>
+      <div class="project-cover c6">
+        <div class="project-cover-icon" aria-hidden="true">✈</div>
       </div>
+
+      <span class="project-badge">Academic Project</span>
 
       <h3>UAV Navigation with PID Tuning and AprilTag Detection</h3>
 
