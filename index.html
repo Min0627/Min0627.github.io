@@ -284,9 +284,9 @@
   </div>
 
   <div class="project-filter reveal" role="group" aria-label="Filter projects">
-    <button class="filter-btn active" type="button" data-filter="all">All</button>
-    <button class="filter-btn" type="button" data-filter="personal">Personal Projects</button>
-    <button class="filter-btn" type="button" data-filter="academic">Academic Projects</button>
+    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count"></span></button>
+    <button class="filter-btn" type="button" data-filter="personal" aria-pressed="false">Personal <span class="filter-count"></span></button>
+    <button class="filter-btn" type="button" data-filter="academic" aria-pressed="false">Academic <span class="filter-count"></span></button>
   </div>
 
   <div class="project-grid">
@@ -1108,16 +1108,34 @@
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project[data-type]");
 
+  // Show how many projects each filter contains
+  filterButtons.forEach(function (button) {
+    const type = button.dataset.filter;
+    const total = Array.from(projectCards).filter(function (card) {
+      return type === "all" || card.dataset.type === type;
+    }).length;
+    button.querySelector(".filter-count").textContent = total;
+  });
+
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       const type = button.dataset.filter;
 
       filterButtons.forEach(function (b) {
         b.classList.toggle("active", b === button);
+        b.setAttribute("aria-pressed", b === button ? "true" : "false");
       });
 
       projectCards.forEach(function (card) {
-        card.hidden = type !== "all" && card.dataset.type !== type;
+        const hide = type !== "all" && card.dataset.type !== type;
+        card.hidden = hide;
+        card.style.display = hide ? "none" : "";
+
+        if (!hide) {
+          card.classList.remove("pop");
+          void card.offsetWidth;
+          card.classList.add("pop");
+        }
       });
     });
   });
