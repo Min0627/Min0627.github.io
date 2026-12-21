@@ -276,20 +276,26 @@
 
   <div class="section-heading reveal">
     <span class="eyebrow">Selected Work</span>
-    <h2>Projects & <span class="gradient-text">Experiments</span></h2>
+    <h2><span class="gradient-text">Projects</span></h2>
     <p>
-      Practical projects demonstrating my approach to data,
-      problem-solving and technology.
+      Personal projects built to practise and strengthen my skills,
+      alongside work from my university studies.
     </p>
+  </div>
+
+  <div class="project-filter reveal" role="group" aria-label="Filter projects">
+    <button class="filter-btn active" type="button" data-filter="all">All</button>
+    <button class="filter-btn" type="button" data-filter="personal">Personal Projects</button>
+    <button class="filter-btn" type="button" data-filter="academic">Academic Projects</button>
   </div>
 
   <div class="project-grid">
 
-    <article class="card project reveal">
+    <article class="card project reveal" data-type="personal">
 
       <div class="project-top">
         <div class="project-icon">◈</div>
-        <span class="project-number">PROJECT 01</span>
+        <span class="project-number">PERSONAL PROJECT</span>
       </div>
 
       <img class="project-thumb" src="images/financial-fraud-dashboard.png" alt="Power BI dashboard showing fraud rate, risk levels and high-risk transactions" loading="lazy">
@@ -324,11 +330,11 @@
 
     </article>
 
-    <article class="card project reveal">
+    <article class="card project reveal" data-type="personal">
 
       <div class="project-top">
         <div class="project-icon">▥</div>
-        <span class="project-number">PROJECT 02</span>
+        <span class="project-number">PERSONAL PROJECT</span>
       </div>
 
       <h3>Retail Intelligence Platform</h3>
@@ -362,11 +368,11 @@
 
     </article>
 
-    <article class="card project reveal">
+    <article class="card project reveal" data-type="personal">
 
       <div class="project-top">
         <div class="project-icon">◫</div>
-        <span class="project-number">PROJECT 03</span>
+        <span class="project-number">PERSONAL PROJECT</span>
       </div>
 
       <h3>GoMart Retail Sales Analysis</h3>
@@ -396,11 +402,11 @@
 
     </article>
 
-    <article class="card project reveal">
+    <article class="card project reveal" data-type="personal">
 
       <div class="project-top">
         <div class="project-icon">◍</div>
-        <span class="project-number">PROJECT 04</span>
+        <span class="project-number">PERSONAL PROJECT</span>
       </div>
 
       <img class="project-thumb" src="images/carbon-sectors.png" alt="Sector share and trend charts from the carbon emission dashboard" loading="lazy">
@@ -436,11 +442,11 @@
 
     </article>
 
-    <article class="card project reveal">
+    <article class="card project reveal" data-type="personal">
 
       <div class="project-top">
         <div class="project-icon">◧</div>
-        <span class="project-number">PROJECT 05</span>
+        <span class="project-number">PERSONAL PROJECT</span>
       </div>
 
       <h3>E-commerce Customer Intelligence</h3>
@@ -474,11 +480,11 @@
 
     </article>
 
-    <article class="card project reveal">
+    <article class="card project reveal" data-type="academic">
 
       <div class="project-top">
         <div class="project-icon">✈</div>
-        <span class="project-number">PROJECT 06</span>
+        <span class="project-number">ACADEMIC PROJECT</span>
       </div>
 
       <h3>UAV Navigation with PID Tuning and AprilTag Detection</h3>
@@ -1096,6 +1102,25 @@
     }
 
   };
+
+
+  // Project filter (All / Personal / Academic)
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project[data-type]");
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const type = button.dataset.filter;
+
+      filterButtons.forEach(function (b) {
+        b.classList.toggle("active", b === button);
+      });
+
+      projectCards.forEach(function (card) {
+        card.hidden = type !== "all" && card.dataset.type !== type;
+      });
+    });
+  });
 
   const projectDialog = document.getElementById("projectDialog");
   const closeModal = document.getElementById("closeModal");
