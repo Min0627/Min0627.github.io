@@ -217,13 +217,25 @@
 
   /* Project showcase */
   .showcase { margin-top: 10px; }
-  .sc-nav { display: flex; flex-wrap: wrap; gap: 18px 34px; margin-bottom: 26px; }
-  .sc-group-label { display: block; margin-bottom: 10px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .sc-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .sc-tab { display: inline-flex; align-items: center; gap: 9px; font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); cursor: pointer; transition: color .25s, background .25s, border-color .25s, box-shadow .25s, transform .25s; }
+  .sc-toolbar { margin-bottom: 14px; }
+  .sc-filter { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); box-shadow: var(--shadow-sm); }
+  .sc-filter-btn { display: inline-flex; align-items: center; gap: 7px; font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: color .25s, background .25s; }
+  .sc-filter-btn:hover { color: var(--accent); background: var(--soft-accent); }
+  .sc-filter-btn.active { color: var(--accent); background: var(--soft-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sc-count { font-size: 11px; font-weight: 700; opacity: .7; }
+
+  .sc-tabs-wrap { position: relative; margin-bottom: 22px; }
+  .sc-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px 12px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .sc-tabs::-webkit-scrollbar { display: none; }
+  .sc-tabs-wrap::before, .sc-tabs-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .sc-tabs-wrap::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+  .sc-tabs-wrap::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+  .sc-tabs-wrap.fade-left::before, .sc-tabs-wrap.fade-right::after { opacity: 1; }
+  .sc-tab { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; white-space: nowrap; scroll-snap-align: center; font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); cursor: pointer; transition: color .25s, background .25s, border-color .25s, box-shadow .25s, transform .25s; }
+  .sc-tab[hidden] { display: none; }
   .sc-tab:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
   .sc-tab.active { color: var(--surface); border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(57,121,213,.28); }
-  .sc-tab:focus-visible, .sc-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sc-tab:focus-visible, .sc-arrow:focus-visible, .sc-filter-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sc-tab-num { font-size: 11px; font-weight: 700; opacity: .7; }
 
   .sc-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 38px; align-items: center; padding: 30px; border-radius: 26px; border: 1px solid var(--line); background: var(--glass); box-shadow: var(--shadow-md); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -267,10 +279,6 @@
     .sc-info h3 { font-size: 22px; }
   }
   @media (max-width: 640px) {
-    .sc-nav { flex-direction: column; gap: 16px; }
-    .sc-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-    .sc-tabs::-webkit-scrollbar { display: none; }
-    .sc-tab { white-space: nowrap; flex: 0 0 auto; }
     .sc-actions .btn { flex: 1; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -551,22 +559,22 @@
 
   <div class="showcase reveal">
 
-    <div class="sc-nav">
-      <div class="sc-group">
-        <span class="sc-group-label">Personal Projects</span>
-        <div class="sc-tabs" role="tablist" aria-label="Personal projects">
-        <button class="sc-tab active" type="button" role="tab" id="tab-fraud" aria-controls="panel-fraud" aria-selected="true" data-index="0"><span class="sc-tab-num">01</span>Fraud Dashboard</button>
-        <button class="sc-tab" type="button" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" data-index="1"><span class="sc-tab-num">02</span>Retail Platform</button>
-        <button class="sc-tab" type="button" role="tab" id="tab-gomart" aria-controls="panel-gomart" aria-selected="false" data-index="2"><span class="sc-tab-num">03</span>GoMart Sales</button>
-        <button class="sc-tab" type="button" role="tab" id="tab-carbon" aria-controls="panel-carbon" aria-selected="false" data-index="3"><span class="sc-tab-num">04</span>Carbon Dashboard</button>
-        <button class="sc-tab" type="button" role="tab" id="tab-ecommerce" aria-controls="panel-ecommerce" aria-selected="false" data-index="4"><span class="sc-tab-num">05</span>E-commerce</button>
-        </div>
+    <div class="sc-toolbar">
+      <div class="sc-filter" role="group" aria-label="Filter projects">
+        <button class="sc-filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span class="sc-count"></span></button>
+        <button class="sc-filter-btn" type="button" data-filter="personal" aria-pressed="false">Personal <span class="sc-count"></span></button>
+        <button class="sc-filter-btn" type="button" data-filter="academic" aria-pressed="false">Academic <span class="sc-count"></span></button>
       </div>
-      <div class="sc-group">
-        <span class="sc-group-label">Academic Projects</span>
-        <div class="sc-tabs" role="tablist" aria-label="Academic projects">
-        <button class="sc-tab" type="button" role="tab" id="tab-uav" aria-controls="panel-uav" aria-selected="false" data-index="5"><span class="sc-tab-num">06</span>UAV Navigation</button>
-        </div>
+    </div>
+
+    <div class="sc-tabs-wrap" id="scTabsWrap">
+      <div class="sc-tabs" id="scTabs" role="tablist" aria-label="Projects">
+        <button data-type="personal" class="sc-tab active" type="button" role="tab" id="tab-fraud" aria-controls="panel-fraud" aria-selected="true" data-index="0"><span class="sc-tab-num">01</span>Fraud Dashboard</button>
+        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" data-index="1"><span class="sc-tab-num">02</span>Retail Platform</button>
+        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-gomart" aria-controls="panel-gomart" aria-selected="false" data-index="2"><span class="sc-tab-num">03</span>GoMart Sales</button>
+        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-carbon" aria-controls="panel-carbon" aria-selected="false" data-index="3"><span class="sc-tab-num">04</span>Carbon Dashboard</button>
+        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-ecommerce" aria-controls="panel-ecommerce" aria-selected="false" data-index="4"><span class="sc-tab-num">05</span>E-commerce</button>
+        <button data-type="academic" class="sc-tab" type="button" role="tab" id="tab-uav" aria-controls="panel-uav" aria-selected="false" data-index="5"><span class="sc-tab-num">06</span>UAV Navigation</button>
       </div>
     </div>
 
@@ -694,7 +702,7 @@
 
     <div class="sc-controls">
       <button class="sc-arrow" type="button" id="scPrev" aria-label="Previous project">←</button>
-      <span class="sc-counter"><strong id="scCurrent">1</strong> / 6</span>
+      <span class="sc-counter"><strong id="scCurrent">1</strong> / <span id="scTotal">6</span></span>
       <button class="sc-arrow" type="button" id="scNext" aria-label="Next project">→</button>
     </div>
 
@@ -1293,17 +1301,36 @@
   };
 
 
-  // Project showcase (tabs, arrows, keyboard)
+  // Project showcase (filter, scrollable tabs, arrows, keyboard)
   const scTabs = Array.from(document.querySelectorAll(".sc-tab"));
   const scPanels = Array.from(document.querySelectorAll(".sc-panel"));
+  const scFilterBtns = Array.from(document.querySelectorAll(".sc-filter-btn"));
+  const scTabsEl = document.getElementById("scTabs");
+  const scWrap = document.getElementById("scTabsWrap");
   const scCurrent = document.getElementById("scCurrent");
+  const scTotal = document.getElementById("scTotal");
   let scIndex = 0;
+  let scFilter = "all";
+
+  function scVisible() {
+    return scTabs.map(function (tab, i) { return i; }).filter(function (i) {
+      return scFilter === "all" || scTabs[i].dataset.type === scFilter;
+    });
+  }
+
+  function scUpdateFade() {
+    const max = scTabsEl.scrollWidth - scTabsEl.clientWidth;
+    scWrap.classList.toggle("fade-left", scTabsEl.scrollLeft > 4);
+    scWrap.classList.toggle("fade-right", max > 4 && scTabsEl.scrollLeft < max - 4);
+  }
 
   function showProject(index) {
-    scIndex = (index + scTabs.length) % scTabs.length;
+    scIndex = index;
+    const visible = scVisible();
 
     scTabs.forEach(function (tab, i) {
       const active = i === scIndex;
+      tab.hidden = visible.indexOf(i) === -1;
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-selected", active ? "true" : "false");
       tab.tabIndex = active ? 0 : -1;
@@ -1320,20 +1347,54 @@
       }
     });
 
-    scCurrent.textContent = scIndex + 1;
-    scTabs[scIndex].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    scCurrent.textContent = visible.indexOf(scIndex) + 1;
+    scTotal.textContent = visible.length;
+
+    const tab = scTabs[scIndex];
+    scTabsEl.scrollTo({
+      left: tab.offsetLeft - (scTabsEl.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth"
+    });
+    setTimeout(scUpdateFade, 350);
+  }
+
+  function scStep(direction) {
+    const visible = scVisible();
+    const pos = visible.indexOf(scIndex);
+    showProject(visible[(pos + direction + visible.length) % visible.length]);
   }
 
   scTabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () { showProject(i); });
     tab.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowRight") { event.preventDefault(); showProject(scIndex + 1); scTabs[scIndex].focus(); }
-      if (event.key === "ArrowLeft") { event.preventDefault(); showProject(scIndex - 1); scTabs[scIndex].focus(); }
+      if (event.key === "ArrowRight") { event.preventDefault(); scStep(1); scTabs[scIndex].focus(); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); scStep(-1); scTabs[scIndex].focus(); }
     });
   });
 
-  document.getElementById("scPrev").addEventListener("click", function () { showProject(scIndex - 1); });
-  document.getElementById("scNext").addEventListener("click", function () { showProject(scIndex + 1); });
+  scFilterBtns.forEach(function (button) {
+    const type = button.dataset.filter;
+    button.querySelector(".sc-count").textContent = scTabs.filter(function (tab) {
+      return type === "all" || tab.dataset.type === type;
+    }).length;
+
+    button.addEventListener("click", function () {
+      scFilter = type;
+      scFilterBtns.forEach(function (b) {
+        b.classList.toggle("active", b === button);
+        b.setAttribute("aria-pressed", b === button ? "true" : "false");
+      });
+
+      const visible = scVisible();
+      showProject(visible.indexOf(scIndex) === -1 ? visible[0] : scIndex);
+    });
+  });
+
+  document.getElementById("scPrev").addEventListener("click", function () { scStep(-1); });
+  document.getElementById("scNext").addEventListener("click", function () { scStep(1); });
+  scTabsEl.addEventListener("scroll", scUpdateFade);
+  window.addEventListener("resize", scUpdateFade);
+  scUpdateFade();
 
   // Gentle 3D tilt on the project picture
   document.querySelectorAll(".sc-visual").forEach(function (visual) {
