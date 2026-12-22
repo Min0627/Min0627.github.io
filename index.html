@@ -202,6 +202,18 @@
   @media (prefers-reduced-motion: reduce) {
     .project:hover, .project:hover .project-cover-img, .project:hover .project-cover-icon { transform: none; }
   }
+
+  /* Compact project cards: shorter, so less scrolling */
+  .project { padding: 14px 14px 18px; }
+  .project-cover { height: 132px; margin-bottom: 14px; }
+  .project-cover-icon { width: 60px; height: 60px; font-size: 28px; border-radius: 18px; }
+  .project-badge { margin-bottom: 8px; padding: 4px 10px; font-size: 10px; }
+  .project h3 { font-size: 17px; margin-bottom: 6px; }
+  .project-description { font-size: 13.5px; line-height: 1.6; margin-bottom: 10px; }
+  .project-points { margin-bottom: 12px; }
+  .project-points li { font-size: 13px; line-height: 1.55; margin-bottom: 3px; }
+  .project-points li:nth-child(n+3) { display: none; }
+  .project-footer { margin-top: 12px; padding-top: 12px; }
   </style>
 </head>
 
@@ -561,7 +573,7 @@
 
     <article class="card project reveal" data-type="personal">
       <div class="project-cover c3">
-        <div class="project-cover-icon" aria-hidden="true">◫</div>
+        <img class="project-cover-img" src="images/gomart-sales.jpg" alt="Power BI sales performance dashboard for GoMart" style="object-position:top left" loading="lazy">
       </div>
 
       <span class="project-badge">Personal Project</span>
@@ -673,7 +685,7 @@
 
     <article class="card project reveal" data-type="academic">
       <div class="project-cover c6">
-        <div class="project-cover-icon" aria-hidden="true">✈</div>
+        <img class="project-cover-img" src="images/uav-apriltag-test.jpg" alt="Drone camera view detecting an AprilTag during an indoor flight test" style="object-position:center" loading="lazy">
       </div>
 
       <span class="project-badge">Academic Project</span>
@@ -1218,10 +1230,10 @@
     },
 
     uav: {
-      title: "UAV Navigation with PID Tuning and AprilTag Detection",
       images: [
-        { src: "images/uav-testing.jpeg", alt: "Drone camera view detecting an AprilTag during an indoor flight test" }
+        { src: "images/uav-apriltag-test.jpg", alt: "Drone camera view detecting an AprilTag during an indoor flight test" }
       ],
+      title: "UAV Navigation with PID Tuning and AprilTag Detection",
 
       description:
         "My final year project at UKM, titled \"PID Parameter Tuning for UAV Navigation in an Indoor Environment Using an AprilTag System\". It investigated how different PID settings affect the flight performance of small drones that navigate indoors using AprilTag markers.",
@@ -1272,12 +1284,12 @@
     },
 
     gomart: {
-      title: "GoMart Retail Sales Analysis",
       images: [
-        { src: "images/gomart-dashboard1.jpeg", alt: "GoMart sales performance dashboard in Power BI" },
-        { src: "images/gomart-dashboard2.jpeg", alt: "GoMart logistics performance dashboard in Power BI" },
-        { src: "images/gomart-dashboard3.jpeg", alt: "GoMart products performance dashboard in Power BI" }
+        { src: "images/gomart-sales.jpg", alt: "GoMart sales performance dashboard in Power BI" },
+        { src: "images/gomart-logistics.jpg", alt: "GoMart logistics performance dashboard in Power BI" },
+        { src: "images/gomart-products.jpg", alt: "GoMart products performance dashboard in Power BI" }
       ],
+      title: "GoMart Retail Sales Analysis",
 
       description:
         "A retail business analytics project focused on understanding sales performance, customer trends and operational indicators.",
