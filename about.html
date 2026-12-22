@@ -13,6 +13,15 @@
 
 <!-- All colours, fonts and layout live in style.css (shared with index.html) -->
 <link rel="stylesheet" href="style.css">
+  <style>
+    /* About hero without portrait: one wide column */
+    .about-hero { grid-template-columns: 1fr; padding-top: 70px; }
+    .about-copy { max-width: 880px; }
+    .about-copy p { hyphens: none; -webkit-hyphens: none; }
+    .about-hero .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .about-hero .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .about-hero .facts { grid-template-columns: 1fr; } }
+  </style>
 </head>
 
 <body>
@@ -110,13 +119,6 @@
       <a class="btn btn-outline" href="https://github.com/Min0627" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
 
-  </div>
-
-  <div class="about-portrait-wrap">
-    <div class="about-portrait">
-      <span aria-hidden="true">AK</span>
-      <img src="images/profile.png" alt="Portrait of Muhammad Amin Khalili" width="320" height="427" onerror="this.remove()">
-    </div>
   </div>
 
 </section>
@@ -465,7 +467,7 @@
       </ul>
 
       <p style="margin-top:14px">
-        <a class="text-link" href="images/ga-certificate.jpeg" target="_blank" rel="noopener noreferrer" aria-label="View General Assembly Product Management Bootcamp certificate of completion">View certificate ↗</a>
+        <a class="text-link" href="images/ga-certificate.jpg" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
       </p>
 
     </article>
