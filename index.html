@@ -224,14 +224,13 @@
   .sc-filter-btn.active { color: var(--accent); background: var(--soft-accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .sc-count { font-size: 11px; font-weight: 700; opacity: .7; }
 
-  .sc-tabs-wrap { position: relative; margin-bottom: 22px; }
-  .sc-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px 12px; scrollbar-width: none; scroll-snap-type: x proximity; }
-  .sc-tabs::-webkit-scrollbar { display: none; }
-  .sc-tabs-wrap::before, .sc-tabs-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .25s; }
-  .sc-tabs-wrap::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
-  .sc-tabs-wrap::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
-  .sc-tabs-wrap.fade-left::before, .sc-tabs-wrap.fade-right::after { opacity: 1; }
-  .sc-tab { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; white-space: nowrap; scroll-snap-align: center; font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); cursor: pointer; transition: color .25s, background .25s, border-color .25s, box-shadow .25s, transform .25s; }
+  .sc-tabs-wrap { margin-bottom: 22px; }
+  .sc-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 4px 8px; margin: 0 -4px; overflow: hidden; transition: max-height .35s ease; }
+  .sc-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 7px 14px; border-radius: 999px; border: 1px dashed var(--accent); background: transparent; color: var(--accent); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .25s; }
+  .sc-more[hidden] { display: none; }
+  .sc-more:hover { background: var(--soft-accent); }
+  .sc-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sc-tab { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; font-family: inherit; font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); cursor: pointer; transition: color .25s, background .25s, border-color .25s, box-shadow .25s, transform .25s; }
   .sc-tab[hidden] { display: none; }
   .sc-tab:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
   .sc-tab.active { color: var(--surface); border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(57,121,213,.28); }
@@ -574,10 +573,11 @@
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-gomart" aria-controls="panel-gomart" aria-selected="false" data-index="2"><span class="sc-tab-num">03</span>GoMart Sales</button>
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-carbon" aria-controls="panel-carbon" aria-selected="false" data-index="3"><span class="sc-tab-num">04</span>Carbon Dashboard</button>
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-ecommerce" aria-controls="panel-ecommerce" aria-selected="false" data-index="4"><span class="sc-tab-num">05</span>E-commerce</button>
-        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-seatwatch" aria-controls="panel-seatwatch" aria-selected="false" data-index="5"><span class="sc-tab-num">06</span>SeatWatch</button>
+        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-seatwatch" aria-controls="panel-seatwatch" aria-selected="false" data-index="5"><span class="sc-tab-num">06</span>Hiring Planner</button>
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-bugtracker" aria-controls="panel-bugtracker" aria-selected="false" data-index="6"><span class="sc-tab-num">07</span>Bug Tracker</button>
         <button data-type="academic" class="sc-tab" type="button" role="tab" id="tab-uav" aria-controls="panel-uav" aria-selected="false" data-index="5"><span class="sc-tab-num">08</span>UAV Navigation</button>
       </div>
+      <button class="sc-more" id="scMore" type="button" aria-expanded="false" hidden></button>
     </div>
 
     <div class="sc-stage">
@@ -682,11 +682,11 @@
       </article>
       <article class="sc-panel" role="tabpanel" id="panel-seatwatch" aria-labelledby="tab-seatwatch" data-type="personal" hidden>
         <div class="sc-visual c3">
-          <div class="sc-icon" aria-hidden="true">◫</div>
+          <img src="images/hiring-planner.png" alt="Hiring and Attrition Planner showing each seat in the company as a chair, with empty seats and people in their notice period" loading="lazy" style="object-fit:cover;object-position:top">
         </div>
         <div class="sc-info">
           <span class="sc-badge">Personal Project</span>
-          <h3>SeatWatch: Hiring and Attrition Planner</h3>
+          <h3>Hiring and Attrition Planner</h3>
           <p class="sc-desc">A planning tool for talent acquisition and people analytics teams that ranks what to do first by the number of weeks a seat stays empty.</p>
           <ul class="sc-points">
             <li>Combines hiring and attrition into one measure.</li>
@@ -1258,10 +1258,13 @@
     },
 
     seatwatch: {
-      title: "SeatWatch: Hiring and Attrition Planner",
+      images: [
+        { src: "images/hiring-planner.png", alt: "Hiring and Attrition Planner showing each seat in the company as a chair, with empty seats and people in their notice period" }
+      ],
+      title: "Hiring and Attrition Planner",
 
       description:
-        "A planning tool for talent acquisition and people analytics teams. Recruiters and people analysts usually track hiring and attrition separately. SeatWatch combines both into one measure, the number of weeks a seat stays empty, so slow hiring and early resignations can be ranked together.",
+        "A planning tool for talent acquisition and people analytics teams. Recruiters and people analysts usually track hiring and attrition separately. This tool combines both into one measure, the number of weeks a seat stays empty, so slow hiring and early resignations can be ranked together.",
 
       objectives: [
         "Show each seat as staying, in notice period, new joiner or empty, with a 26-week slider.",
@@ -1399,7 +1402,7 @@
   const scPanels = Array.from(document.querySelectorAll(".sc-panel"));
   const scFilterBtns = Array.from(document.querySelectorAll(".sc-filter-btn"));
   const scTabsEl = document.getElementById("scTabs");
-  const scWrap = document.getElementById("scTabsWrap");
+  const scMore = document.getElementById("scMore");
   const scCurrent = document.getElementById("scCurrent");
   const scTotal = document.getElementById("scTotal");
   let scIndex = 0;
@@ -1411,10 +1414,31 @@
     });
   }
 
-  function scUpdateFade() {
-    const max = scTabsEl.scrollWidth - scTabsEl.clientWidth;
-    scWrap.classList.toggle("fade-left", scTabsEl.scrollLeft > 4);
-    scWrap.classList.toggle("fade-right", max > 4 && scTabsEl.scrollLeft < max - 4);
+  let scExpanded = false;
+
+  // Show at most two rows of tabs, with a "+N more" button for the rest
+  function scLayout() {
+    const tabs = scTabs.filter(function (tab) { return !tab.hidden; });
+    if (!tabs.length) return;
+
+    scTabsEl.style.maxHeight = "none";
+
+    const top = tabs[0].offsetTop;
+    const rowHeight = tabs[0].offsetHeight + 8;
+    const hiddenCount = tabs.filter(function (tab) {
+      return tab.offsetTop - top > rowHeight * 1.5;
+    }).length;
+
+    if (hiddenCount === 0) {
+      scMore.hidden = true;
+      scTabsEl.style.maxHeight = "none";
+      return;
+    }
+
+    scMore.hidden = false;
+    scMore.setAttribute("aria-expanded", scExpanded ? "true" : "false");
+    scMore.textContent = scExpanded ? "Show less ▴" : "+" + hiddenCount + " more ▾";
+    scTabsEl.style.maxHeight = scExpanded ? scTabsEl.scrollHeight + "px" : (rowHeight * 2 + 4) + "px";
   }
 
   function showProject(index) {
@@ -1443,12 +1467,13 @@
     scCurrent.textContent = visible.indexOf(scIndex) + 1;
     scTotal.textContent = visible.length;
 
-    const tab = scTabs[scIndex];
-    scTabsEl.scrollTo({
-      left: tab.offsetLeft - (scTabsEl.clientWidth - tab.offsetWidth) / 2,
-      behavior: "smooth"
-    });
-    setTimeout(scUpdateFade, 350);
+    // Open the extra tabs if the selected project is in the hidden rows
+    scTabsEl.style.maxHeight = "none";
+    const first = scTabs.filter(function (t) { return !t.hidden; })[0];
+    if (first && scTabs[scIndex].offsetTop - first.offsetTop > (first.offsetHeight + 8) * 1.5) {
+      scExpanded = true;
+    }
+    scLayout();
   }
 
   function scStep(direction) {
@@ -1485,9 +1510,13 @@
 
   document.getElementById("scPrev").addEventListener("click", function () { scStep(-1); });
   document.getElementById("scNext").addEventListener("click", function () { scStep(1); });
-  scTabsEl.addEventListener("scroll", scUpdateFade);
-  window.addEventListener("resize", scUpdateFade);
-  scUpdateFade();
+  scMore.addEventListener("click", function () {
+    scExpanded = !scExpanded;
+    scLayout();
+  });
+  window.addEventListener("resize", scLayout);
+  window.addEventListener("load", scLayout);
+  scLayout();
 
   // Gentle 3D tilt on the project picture
   document.querySelectorAll(".sc-visual").forEach(function (visual) {
