@@ -284,6 +284,15 @@
     .sc-panel.active, .sc-panel.active .sc-info > *, .sc-icon { animation: none; }
     .sc-visual { transition: none; }
   }
+
+  /* Stats strip: three items */
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stats .stat { border-right: 1px solid var(--line); border-bottom: 0; }
+  .stats .stat:last-child { border-right: 0; }
+  @media (max-width: 560px) {
+    .stats .stat { padding-left: 8px; padding-right: 8px; }
+    .stats .stat p { font-size: 12px; }
+  }
   </style>
 </head>
 
@@ -439,11 +448,6 @@
   <div class="stat">
     <div class="stat-number" data-count="8">0</div>
     <p>Featured Projects</p>
-  </div>
-
-  <div class="stat">
-    <div class="stat-number" data-count="6" data-suffix="+">0</div>
-    <p>Million Transactions Analysed</p>
   </div>
 
   <div class="stat">
@@ -773,15 +777,15 @@
 
     <p id="modalDescription"></p>
 
-    <div class="modal-gallery" id="modalGallery"></div>
-
     <div id="modalPurposeBlock">
-      <h3>Purpose</h3>
+      <h3>What is this for?</h3>
       <p id="modalPurpose"></p>
 
-      <h3>Solution</h3>
+      <h3>How it helps</h3>
       <p id="modalSolution"></p>
     </div>
+
+    <div class="modal-gallery" id="modalGallery"></div>
 
     <h3>Objectives</h3>
     <ul id="modalObjectives"></ul>
@@ -1191,10 +1195,10 @@
         "A portfolio project using synthetic financial transaction data to explore transaction patterns, flag potential fraud indicators and communicate findings through an interactive Power BI dashboard.",
 
       purpose:
-        "Fraud is rare among millions of transactions, so it is hard to spot patterns by reading raw records.",
+        "Banks and payment companies handle millions of transactions, and only a tiny share are fraud. This project shows how an analyst can find and monitor the risky ones, so they know where to look first. The data is synthetic, so no real customers are involved.",
 
       solution:
-        "Processed the data with Python and PostgreSQL, then built a Power BI dashboard with KPIs, risk levels and a list of high-risk transactions, so fraud patterns can be filtered and reviewed quickly.",
+        "The dashboard shows how many transactions are fraud, which types of transaction are riskiest, and a list of the highest-risk ones. Filters let an analyst narrow the view instead of reading millions of rows.",
 
       objectives: [
         "Explore more than 6 million synthetic financial transactions.",
@@ -1222,10 +1226,10 @@
         "A full-stack retail analytics project designed to bring data processing, KPI monitoring and sales forecasting into one platform.",
 
       purpose:
-        "Data processing, KPI monitoring and sales forecasting often sit in separate tools, which makes retail performance harder to follow.",
+        "A retail business needs to know what is selling, where it is selling and what may sell next. Without a tool, the numbers end up scattered across spreadsheets and files.",
 
       solution:
-        "Built one workflow in which Python prepares the data, FastAPI provides the analytical outputs and a Streamlit dashboard lets users filter by product and country, with forecasting explored on top.",
+        "This platform cleans the sales data, shows the key numbers on one dashboard with filters for product and country, and explores a sales forecast, so a manager can check performance in one place.",
 
       objectives: [
         "Develop a structured retail data processing workflow.",
@@ -1259,10 +1263,10 @@
         "An interactive analytics dashboard for exploring global carbon emission trends, comparing countries and sectors, and forecasting future emissions.",
 
       purpose:
-        "Global emissions data is large and hard to compare across countries and sectors, and it is difficult to see what a reduction could achieve.",
+        "Carbon emissions data is huge, and it is hard to see which countries and sectors produce the most or how things are changing. This dashboard is for anyone who wants to understand the numbers without working through a spreadsheet.",
 
       solution:
-        "Built a multi-page dashboard with overview, country, sector, forecast, scenario and world map pages, using Prophet for forecasts and a scenario page to test reduction assumptions.",
+        "It shows the biggest emitters on a world map, compares countries and sectors, forecasts where emissions may go, and lets you test what a reduction would change.",
 
       objectives: [
         "Explore global carbon emission trends over time.",
@@ -1290,13 +1294,13 @@
       title: "Hiring and Attrition Planner",
 
       description:
-        "A planning tool for talent acquisition and people analytics teams. Recruiters and people analysts usually track hiring and attrition separately. This tool combines both into one measure, the number of weeks a seat stays empty, so slow hiring and early resignations can be ranked together.",
+        "A planning tool for HR and recruitment teams. It combines hiring and resignations into one simple measure, the number of weeks a seat stays empty, so the team can see what to fix first.",
 
       purpose:
-        "Hiring and attrition are usually tracked separately, so teams cannot easily tell which action would reduce empty seats the most.",
+        "When someone resigns, or a role is hard to fill, a seat stays empty and the rest of the team picks up the work. This tool is for HR and recruitment teams who want to know which teams have empty seats and which action would fill them sooner.",
 
       solution:
-        "Combines both into one forecast of expected empty weeks, then ranks tasks by the weeks each one would save, so recruiters and people analysts can decide what to do first.",
+        "It shows every seat in a company, whether it is filled, empty or about to be empty, forecasts the next 26 weeks, and ranks tasks by how many empty weeks each one would save, so the team knows what to do first. It uses an invented company, not real people.",
 
       objectives: [
         "Show each seat as staying, in notice period, new joiner or empty, with a 26-week slider.",
@@ -1326,10 +1330,10 @@
         "A small bug tracker built with Python and Flask as a practice project for software testing. It is intentionally simple, so it works as a base for learning how to write test cases, bug reports and automated tests.",
 
       purpose:
-        "To practise the basics of software testing, I needed a simple application with clear features to test.",
+        "Software teams use a bug tracker to record problems and follow them until they are fixed. I built a simple one so that I could practise software testing, which means finding, recording and checking bugs.",
 
       solution:
-        "Built a small Flask bug tracker that adds bugs with a severity, lists them and marks them as fixed. It is the base for planned manual test cases and automated tests.",
+        "The app lets you add a bug with a severity of Low, Medium or High, see all bugs in a list and mark a bug as fixed. It is a small base to practise on, and automated tests are planned next.",
 
       objectives: [
         "Add a bug with a title and a severity of Low, Medium or High.",
@@ -1359,10 +1363,10 @@
         "My final year project at UKM, titled \"PID Parameter Tuning for UAV Navigation in an Indoor Environment Using an AprilTag System\". It investigated how different PID settings affect the flight performance of small drones that navigate indoors using AprilTag markers.",
 
       purpose:
-        "PID settings strongly affect how quickly and smoothly a small drone flies, and poorly tuned values slow it down or make it unstable.",
+        "Small drones cannot rely on GPS indoors, so they need another way to know where they are. This project used printed AprilTag markers as landmarks, and tested which controller settings, called PID values, let the drone fly through the course fastest.",
 
       solution:
-        "Tuned three sets of PID values using the Ziegler-Nichols method, tested them on two drones using AprilTag navigation, and compared operation times. The second set was the fastest.",
+        "I tuned three sets of PID values, flew two types of drone through an indoor obstacle course using the markers, and compared how long each set took. The second set was the fastest.",
 
       objectives: [
         "Tune PID parameters using the Ziegler-Nichols method.",
@@ -1391,10 +1395,10 @@
         "An analytics workflow that stores e-commerce transaction data in PostgreSQL, calculates revenue KPIs and segments customers using RFM scoring.",
 
       purpose:
-        "Raw transaction data does not show how revenue is performing or which customers matter most.",
+        "An online shop wants to know how much money it makes and who its best customers are. Raw order records cannot answer that on their own.",
 
       solution:
-        "Stored the data in PostgreSQL, calculated revenue and repeat-rate KPIs with SQL, scored customers with RFM in Python and wrote the segments back, with a data model prepared for Power BI.",
+        "This project turns order records into clear revenue numbers and groups customers by how recently, how often and how much they buy, so the shop can see who its loyal customers are and who has stopped buying.",
 
       objectives: [
         "Build a reproducible workflow from raw data to business insights.",
@@ -1427,10 +1431,10 @@
         "A retail business analytics project focused on understanding sales performance, customer trends and operational indicators.",
 
       purpose:
-        "Managers need a clear view of sales, delivery and product performance instead of working through raw spreadsheets.",
+        "A store manager wants to know how sales, deliveries and products are doing. This project answers questions such as which states and categories sell the most, whether deliveries arrive on time and which products bring in the most sales.",
 
       solution:
-        "Prepared the data in Excel and built three connected Power BI dashboards for Sales, Logistics and Products, with KPI cards and filters such as state, category, courier and ship mode.",
+        "I prepared the data in Excel and built three Power BI dashboards, for Sales, Logistics and Products. Each has key numbers at the top and filters such as state, category, courier and ship mode.",
 
       objectives: [
         "Explore sales and customer datasets.",
