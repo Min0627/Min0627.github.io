@@ -578,7 +578,7 @@
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-carbon" aria-controls="panel-carbon" aria-selected="false" data-index="3"><span class="sc-tab-num">04</span>Carbon Dashboard</button>
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-ecommerce" aria-controls="panel-ecommerce" aria-selected="false" data-index="4"><span class="sc-tab-num">05</span>E-commerce</button>
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-seatwatch" aria-controls="panel-seatwatch" aria-selected="false" data-index="5"><span class="sc-tab-num">06</span>Hiring Planner</button>
-        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-bugtracker" aria-controls="panel-bugtracker" aria-selected="false" data-index="6"><span class="sc-tab-num">07</span>Bug Tracker</button>
+        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-bugtracker" aria-controls="panel-bugtracker" aria-selected="false" data-index="6"><span class="sc-tab-num">07</span>QA Desk</button>
         <button data-type="academic" class="sc-tab" type="button" role="tab" id="tab-uav" aria-controls="panel-uav" aria-selected="false" data-index="5"><span class="sc-tab-num">08</span>UAV Navigation</button>
       </div>
       <button class="sc-more" id="scMore" type="button" aria-expanded="false" hidden></button>
@@ -710,12 +710,12 @@
         </div>
         <div class="sc-info">
           <span class="sc-badge">Personal Project</span>
-          <h3>Bug Tracker</h3>
-          <p class="sc-desc">A small bug tracker built with Python and Flask as a practice project for software testing.</p>
+          <h3>QA Desk: Software Testing Simulator</h3>
+          <p class="sc-desc">A simulation built with Python and Flask where you test a buggy online shop, report the bugs and decide whether it is ready to launch.</p>
           <ul class="sc-points">
-            <li>Adds a bug with a title and a severity of Low, Medium or High.</li>
-            <li>Lists all bugs and lets you mark a bug as fixed.</li>
-            <li>Test automation with Pytest and Playwright is planned next.</li>
+            <li>Tests an online shop against 15 requirements.</li>
+            <li>Bug reports include severity, steps, expected and actual results.</li>
+            <li>Retests fixes, then decides whether to approve the release.</li>
           </ul>
           <div class="sc-chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Software Testing</span></div>
           <div class="sc-actions">
@@ -1324,25 +1324,26 @@
     },
 
     bugtracker: {
-      title: "Bug Tracker",
+      title: "QA Desk: Software Testing Simulator",
 
       description:
-        "A small bug tracker built with Python and Flask as a practice project for software testing. It is intentionally simple, so it works as a base for learning how to write test cases, bug reports and automated tests.",
+        "A simulation of a software tester's week, built with Python and Flask. You join a small company as its tester, test an online shop that has real bugs in it, report what you find, retest the fixes and decide whether the shop is ready to launch.",
 
       purpose:
-        "Software teams use a bug tracker to record problems and follow them until they are fixed. I built a simple one so that I could practise software testing, which means finding, recording and checking bugs.",
+        "Software testing is hard to learn from reading alone. This project lets you practise the tester's job in a safe setting: finding bugs, writing clear reports, retesting fixes and deciding whether a product is ready to release.",
 
       solution:
-        "The app lets you add a bug with a severity of Low, Medium or High, see all bugs in a list and mark a bug as fixed. It is a small base to practise on, and automated tests are planned next.",
+        "You play the tester at a company whose shop launches on Friday. You test it against 15 requirements and write bug reports. A simulated developer then sends vague reports back, closes duplicates and fixes the most severe bugs first. You retest the new build, where some fixes fail or break something else, and on Friday you decide whether to approve the release. Each sprint hides a different set of bugs.",
 
       objectives: [
-        "Add a bug with a title and a severity of Low, Medium or High.",
-        "View all bugs in a list.",
-        "Mark a bug as fixed."
+        "Test a working shop against 15 requirements.",
+        "Report bugs with a severity, steps, expected result and actual result.",
+        "Retest fixes, including ones that fail or break something else.",
+        "Decide whether the release is ready, then review which bugs reached customers and the QA lead's feedback."
       ],
 
       approach:
-        "The app runs from a single Flask file, and bugs are stored in memory, so the list resets when the app restarts. There is no database yet. Still planned: permanent storage, manual test cases and bug reports, automated tests with Pytest and Playwright, and GitHub Actions to run them.",
+        "Built a Flask app around a simulation that runs the days, the builds, the developer's behaviour and the release decision. The shop under test and the list of requirements and possible bugs are kept in separate files, and your progress is saved to a file on your computer. Automated tests with Pytest and Playwright, and a GitHub Actions workflow to run them, are still planned.",
 
       repo: "https://github.com/Min0627/bug-tracker",
 
