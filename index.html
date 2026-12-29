@@ -450,7 +450,7 @@
 <section class="stats" aria-label="Portfolio statistics">
 
   <div class="stat">
-    <div class="stat-number" data-count="8">0</div>
+    <div class="stat-number" data-count="9">0</div>
     <p>Featured Projects</p>
   </div>
 
@@ -583,7 +583,8 @@
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-ecommerce" aria-controls="panel-ecommerce" aria-selected="false" data-index="4"><span class="sc-tab-num">05</span>E-commerce</button>
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-seatwatch" aria-controls="panel-seatwatch" aria-selected="false" data-index="5"><span class="sc-tab-num">06</span>Hiring Planner</button>
         <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-bugtracker" aria-controls="panel-bugtracker" aria-selected="false" data-index="6"><span class="sc-tab-num">07</span>QA Desk</button>
-        <button data-type="academic" class="sc-tab" type="button" role="tab" id="tab-uav" aria-controls="panel-uav" aria-selected="false" data-index="5"><span class="sc-tab-num">08</span>UAV Navigation</button>
+        <button data-type="personal" class="sc-tab" type="button" role="tab" id="tab-schooldesk" aria-controls="panel-schooldesk" aria-selected="false" data-index="7"><span class="sc-tab-num">08</span>School Data Desk</button>
+        <button data-type="academic" class="sc-tab" type="button" role="tab" id="tab-uav" aria-controls="panel-uav" aria-selected="false" data-index="5"><span class="sc-tab-num">09</span>UAV Navigation</button>
       </div>
       <button class="sc-more" id="scMore" type="button" aria-expanded="false" hidden></button>
     </div>
@@ -728,6 +729,27 @@
           </div>
         </div>
       </article>
+      <article class="sc-panel" role="tabpanel" id="panel-schooldesk" aria-labelledby="tab-schooldesk" data-type="personal" hidden>
+        <div class="sc-visual c5">
+          <img src="images/school-data-desk-home.png" alt="School Data Desk home page showing a school building, student and class counts, attendance rate and a to-do list for the data officer" loading="lazy" style="object-fit:cover;object-position:top left">
+        </div>
+        <div class="sc-info">
+          <span class="sc-badge">Personal Project</span>
+          <h3>School Data Desk</h3>
+          <p class="sc-desc">A demo school data system that helps a school data officer keep records correct, track marks and attendance, prepare exam entries and report to school leaders.</p>
+          <ul class="sc-points">
+            <li>Twelve data checks flag records that need correcting.</li>
+            <li>Covers a National school (SPM) and an International school (IGCSE).</li>
+            <li>Uses an invented school and students, so no real records are involved.</li>
+          </ul>
+          <div class="sc-chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Education Data</span></div>
+          <div class="sc-actions">
+            <a class="btn btn-primary" href="https://min0627.github.io/school-data-desk/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+            <a class="btn btn-outline" href="https://github.com/Min0627/school-data-desk" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            <button class="btn btn-outline" type="button" data-project="schooldesk">Project details</button>
+          </div>
+        </div>
+      </article>
       <article class="sc-panel" role="tabpanel" id="panel-uav" aria-labelledby="tab-uav" data-type="academic" hidden>
         <div class="sc-visual c6">
           <img src="images/uav-apriltag-test.jpeg" alt="Drone camera view detecting an AprilTag during an indoor flight test" loading="lazy">
@@ -752,7 +774,7 @@
 
     <div class="sc-controls">
       <button class="sc-arrow" type="button" id="scPrev" aria-label="Previous project">←</button>
-      <span class="sc-counter"><strong id="scCurrent">1</strong> / <span id="scTotal">8</span></span>
+      <span class="sc-counter"><strong id="scCurrent">1</strong> / <span id="scTotal">9</span></span>
       <button class="sc-arrow" type="button" id="scNext" aria-label="Next project">→</button>
     </div>
 
@@ -805,6 +827,10 @@
          href="https://github.com/Min0627"
          target="_blank" rel="noopener noreferrer">
         View on GitHub <span class="btn-arrow">↗</span>
+      </a>
+      <a class="btn btn-outline" id="modalDemo" style="display:none;margin-left:10px"
+         href="https://min0627.github.io" target="_blank" rel="noopener noreferrer">
+        Live demo <span class="btn-arrow">↗</span>
       </a>
     </div>
 
@@ -1295,6 +1321,46 @@
       ]
     },
 
+    schooldesk: {
+      images: [
+        { src: "images/school-data-desk-home.png", alt: "School Data Desk home page showing a school building, student and class counts, attendance rate and a to-do list for the data officer" },
+        { src: "images/school-data-desk-attendance.png", alt: "Attendance page showing a week-by-week absence heat map for each year group and a follow-up list of students" },
+        { src: "images/school-data-desk-exams.png", alt: "Examinations page listing SPM entry errors to correct and the number of candidates per subject" },
+        { src: "images/school-data-desk-data-checks.png", alt: "Data checks page listing student records that need correcting, with the recorded value and a box to enter the correct one" }
+      ],
+      title: "School Data Desk",
+
+      description:
+        "A demo school data system for a fictional school group with a National and an International school. It covers the daily work of a school data officer: keeping records correct, collecting marks, preparing exam entries, watching attendance and reporting to school leaders.",
+
+      purpose:
+        "A school data officer keeps student records correct, collects marks from teachers, prepares exam entries, watches attendance and reports to school leaders. This demo shows how that daily work could be handled in one place.",
+
+      solution:
+        "It brings classes, students, attendance, behaviour, marks, examinations, reports, data checks and year-end tasks into one system. It flags records that need correcting, missing marks and exam entry errors, and lists students who need follow-up. All students, staff and results are invented.",
+
+      objectives: [
+        "Keep student records correct with twelve data checks, a change log and an import check.",
+        "Collect class marks, find missing marks and remind teachers.",
+        "Check SPM and IGCSE exam entries and forecast results from last year's change between mock and final.",
+        "Show attendance, behaviour and progress reports by level or class.",
+        "Support year-end closing and next year's class moves."
+      ],
+
+      approach:
+        "The page is one HTML file with plain CSS and JavaScript, so nothing needs to be installed. The sample data comes from a seeded generator, so it is the same on every visit, and changes are saved in the browser. The exam forecast adjusts each student's term 2 mark by the average change from mock to final result in that subject last year. It has limits: the accuracy shown is a best case because it is tested on the same year that set the adjustment, and the grade boundaries are samples, not official ones. The page is not connected to any live school system.",
+
+      repo: "https://github.com/Min0627/school-data-desk",
+      demo: "https://min0627.github.io/school-data-desk/",
+
+      technologies: [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Education Data"
+      ]
+    },
+
     seatwatch: {
       images: [
         { src: "images/hiring-planner.png", alt: "Hiring and Attrition Planner showing each seat in the company as a chair, with empty seats and people in their notice period" }
@@ -1661,6 +1727,15 @@
     } else {
       repoLink.removeAttribute("href");
       repoLink.style.display = "none";
+    }
+
+    const demoLink = document.getElementById("modalDemo");
+
+    if (project.demo) {
+      demoLink.href = project.demo;
+      demoLink.style.display = "";
+    } else {
+      demoLink.style.display = "none";
     }
 
     const objectiveList =
