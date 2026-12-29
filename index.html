@@ -612,7 +612,7 @@
       </article>
       <article class="sc-panel" role="tabpanel" id="panel-retail" aria-labelledby="tab-retail" data-type="personal" hidden>
         <div class="sc-visual c2">
-          <div class="sc-icon" aria-hidden="true">▥</div>
+          <img src="images/retail-overview.png" alt="Retail Intelligence Platform dashboard showing total sales, orders and customers, a monthly sales trend and top countries by sales" loading="lazy" style="object-fit:cover;object-position:top left">
         </div>
         <div class="sc-info">
           <span class="sc-badge">Personal Project</span>
@@ -620,7 +620,7 @@
           <p class="sc-desc">A retail analytics platform for KPI monitoring and forecasting.</p>
           <ul class="sc-points">
             <li>Developed an ETL and backend workflow.</li>
-            <li>Created interactive product and country filters.</li>
+            <li>Built a dashboard with Overview, Products and Forecast views.</li>
             <li>Explored machine learning-based sales forecasting.</li>
           </ul>
           <div class="sc-chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">SQL</span></div>
@@ -1253,6 +1253,10 @@
     },
 
     retail: {
+      images: [
+        { src: "images/retail-overview.png", alt: "Retail Intelligence Platform dashboard showing total sales, orders and customers, a monthly sales trend and top countries by sales" },
+        { src: "images/retail-products.png", alt: "Retail Intelligence Platform Products tab showing a bar chart of the top ten products by sales" }
+      ],
       repo: "https://github.com/Min0627/retail-intelligence-platform",
       title: "Retail Intelligence Platform",
 
@@ -1263,12 +1267,12 @@
         "A retail business needs to know what is selling, where it is selling and what may sell next. Without a tool, the numbers end up scattered across spreadsheets and files.",
 
       solution:
-        "This platform cleans the sales data, shows the key numbers on one dashboard with filters for product and country, and explores a sales forecast, so a manager can check performance in one place.",
+        "This platform cleans the sales data, shows the key numbers, top products and top countries on one dashboard, and explores a sales forecast, so a manager can check performance in one place.",
 
       objectives: [
         "Develop a structured retail data processing workflow.",
         "Create a backend API for analytical outputs.",
-        "Build interactive dashboards with dynamic filters.",
+        "Build an interactive dashboard with Overview, Products and Forecast views.",
         "Explore forecasting techniques for retail trends."
       ],
 
